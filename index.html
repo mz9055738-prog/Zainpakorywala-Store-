@@ -6,7 +6,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3f5f7;color:#17202a}
-header{background:#075b43;color:white;padding:18px;text-align:center}header h1{margin:0 0 6px}
+header{background:#075b43;color:white;padding:18px;text-align:center}.wa-float{position:fixed;left:16px;bottom:18px;z-index:99;border-radius:28px;padding:13px 18px;background:#128c4a;color:#fff;text-decoration:none;box-shadow:0 3px 12px #0003;font-weight:bold}header h1{margin:0 0 6px}
 main{max-width:1050px;margin:18px auto;padding:0 12px}.bar,.panel,.card{background:white;border-radius:12px;padding:14px;margin-bottom:14px;box-shadow:0 2px 8px #0000000c}
 input,textarea,select,button{font:inherit;padding:11px;border:1px solid #ccd3d8;border-radius:8px;margin:4px;max-width:100%}
 button{background:#087653;color:white;border:0;cursor:pointer}.secondary{background:#44515c}.danger{background:#b83232}
@@ -14,6 +14,7 @@ button{background:#087653;color:white;border:0;cursor:pointer}.secondary{backgro
 </style>
 </head>
 <body>
+<a class="wa-float" href="https://wa.me/923261137286" target="_blank" rel="noopener">WhatsApp رابطہ</a>
 <header><h1>زین ڈیلیوری اسٹور</h1><div>گھر بیٹھے آرڈر کریں</div></header>
 <main>
 <div id="notice">اسٹور لوڈ ہو رہا ہے…</div>
@@ -25,7 +26,7 @@ button{background:#087653;color:white;border:0;cursor:pointer}.secondary{backgro
 <h2>آپ کا کارٹ</h2><div id="cart">ابھی کارٹ خالی ہے۔</div>
 <h3>آرڈر کی تفصیل</h3>
 <div class="row"><input id="custName" placeholder="آپ کا نام"><input id="custPhone" placeholder="موبائل نمبر"></div>
-<textarea id="custAddress" rows="2" style="width:98%" placeholder="مکمل پتہ"></textarea><div class="row"><label>ادائیگی: <select id="paymentMethod"><option value="Cash on Delivery">Cash on Delivery — سامان ملنے پر ادائیگی</option></select></label></div><br>
+<textarea id="custAddress" rows="2" style="width:98%" placeholder="مکمل پتہ"></textarea><div class="row"><label>ادائیگی: <select id="paymentMethod"><option value="Advance Transfer">پیشگی رقم بھیجیں — 5٪ ڈسکاؤنٹ</option><option value="Cash on Delivery">Cash on Delivery — 100 روپے اضافی</option></select></label></div><p class="muted">پیشگی ادائیگی منتخب کرنے پر آرڈر کے بعد WhatsApp پر رابطہ کریں؛ رقم بھیجنے کی تفصیل وہیں ملے گی۔ ادائیگی کی تصدیق کے بعد آرڈر منظور ہوگا۔</p><br>
 <button onclick="placeOrder()">آرڈر بھیجیں</button>
 </section>
 <section class="panel"><h2>آرڈر ٹریک کریں</h2><p class="muted">آرڈر دینے کے بعد ملنے والا محفوظ ٹریکنگ کوڈ درج کریں۔</p><div class="row"><input id="trackingToken" placeholder="Tracking Code / آرڈر ٹوکن" style="flex:1"><button onclick="trackOrder()">ٹریک کریں</button></div><div id="trackingResult"></div></section>
@@ -78,7 +79,7 @@ function renderProducts(){
  $('products').innerHTML=arr.map(p=>`<article class="card">${p.image_url?`<img src="${esc(p.image_url)}" onerror="this.style.display='none'">`:''}<h3>${esc(p.name)}</h3><div class="muted">${esc(p.category||'')}</div><p>${esc(p.description||'')}</p><div class="price">${money(p.price)}</div><button onclick="addCart('${p.id}')">کارٹ میں ڈالیں</button></article>`).join("")||"<p>فی الحال کوئی پروڈکٹ موجود نہیں۔</p>";
 }
 function addCart(id){let p=products.find(x=>x.id===id);if(!p)return;let size=null;if((p.available_sizes||[]).length){size=prompt('سائز منتخب کریں: '+p.available_sizes.join(', '));if(!size)return;size=size.trim();if(!p.available_sizes.includes(size))return alert('درست سائز منتخب کریں۔');}let x=cart.find(x=>x.id===id&&x.selected_size===size);if(x)x.qty++;else cart.push({...p,qty:1,selected_size:size});renderCart()}
-function renderCart(){$('cart').innerHTML=cart.length?cart.map(x=>`<div class="row">${esc(x.name)} ${x.selected_size?('(سائز: '+esc(x.selected_size)+')'):''} — ${x.qty} × ${money(x.price)} <button class="secondary" onclick="changeQty('${x.id}',-1)">−</button><button class="secondary" onclick="changeQty('${x.id}',1)">+</button></div>`).join("")+`<b>کل: ${money(cart.reduce((s,x)=>s+x.price*x.qty,0))}</b>`:"ابھی کارٹ خالی ہے۔"}
+function renderCart(){const sub=cart.reduce((s,x)=>s+x.price*x.qty,0),pre=$('paymentMethod').value==='Advance Transfer',discount=pre?Math.round(sub*0.05*100)/100:0,extra=pre?0:(cart.length?100:0);$('cart').innerHTML=cart.length?cart.map(x=>`<div class="row">${esc(x.name)} ${x.selected_size?('(سائز: '+esc(x.selected_size)+')'):''} — ${x.qty} × ${money(x.price)} <button class="secondary" onclick="changeQty('${x.id}',-1)">−</button><button class="secondary" onclick="changeQty('${x.id}',1)">+</button></div>`).join("")+`<p>سامان کی قیمت: ${money(sub)}</p><p>ڈسکاؤنٹ: − ${money(discount)}</p><p>COD اضافی چارج: ${money(extra)}</p><b>قابلِ ادائیگی: ${money(sub-discount+extra)}</b>`:"ابھی کارٹ خالی ہے۔"}
 function changeQty(id,d){let x=cart.find(x=>x.id===id);if(!x)return;x.qty+=d;if(x.qty<1)cart=cart.filter(y=>y.id!==id);renderCart()}
 async function placeOrder(){
  if(!cart.length)return alert("پہلے سامان کارٹ میں ڈالیں۔");
@@ -89,11 +90,13 @@ async function placeOrder(){
   p_customer_name:name,
   p_phone:phone,
   p_address:address,
-  p_items:items
+  p_items:items,
+  p_payment_method:$("paymentMethod").value
  });
  if(error)return alert("آرڈر نہیں بھیجا جا سکا: "+error.message);
  cart=[];renderCart();$('custName').value=$('custPhone').value=$('custAddress').value="";
  alert("آپ کا آرڈر موصول ہوگیا۔ محفوظ ٹریکنگ کوڈ: "+data+"\nاس کوڈ کو محفوظ رکھیں اور ٹریکنگ باکس میں درج کریں۔");
+ const payment=$("paymentMethod").value;const msg="السلام علیکم، میں نے زین ڈیلیوری اسٹور پر آرڈر دیا ہے۔ ٹریکنگ کوڈ: "+data+(payment==="Advance Transfer"?"۔ براہ کرم پیشگی ادائیگی کی تفصیل بھیج دیں۔":"۔ ادائیگی Cash on Delivery ہے۔");window.open("https://wa.me/923261137286?text="+encodeURIComponent(msg),"_blank");
 }
 async function login(){let email=$('adminEmail').value,password=$('adminPassword').value;const {data,error}=await db.auth.signInWithPassword({email,password});if(error)alert("لاگ اِن نہیں ہوا: "+error.message);else await showAdmin(data.user)}
 function hideAdmin(){$('adminArea').classList.add('hidden');$('loginArea').classList.remove('hidden')}
@@ -125,7 +128,7 @@ async function loadOrders(){
  window.orderData=data||[];
  const gross=(data||[]).reduce((s,o)=>s+Number(o.total||0)+Number(o.delivery_fee||0),0);
  const net=(data||[]).reduce((s,o)=>s+Number(o.profit||0),0);
- $('orders').innerHTML=`<div class="card"><b>کاروباری خلاصہ</b><p>کل آرڈرز: ${(data||[]).length} | کل سیلز: ${money(gross)} | ریکارڈ شدہ منافع: ${money(net)}</p><small>منافع میں درستگی کے لیے تمام اخراجات درج کریں۔</small></div>`+(data||[]).map(o=>`<div class="card"><b>${esc(o.customer_name)} — ${esc(o.phone)}</b><p>${esc(o.address)}</p><p>${(o.items||[]).map(i=>`${esc(i.name)} ${i.size?('(سائز: '+esc(i.size)+')'):''} × ${i.quantity}`).join("، ")}</p><b>سامان: ${money(o.total)} | کسٹمر ڈیلیوری: ${money(o.delivery_fee||0)} | کل: ${money(Number(o.total||0)+Number(o.delivery_fee||0))}</b><div class="row"><label>Markaz خرچ <input id="sup_${o.id}" type="number" value="${Number(o.supplier_cost||0)}" style="width:105px"></label><label>کورئیر <input id="cour_${o.id}" type="number" value="${Number(o.courier_cost||0)}" style="width:90px"></label><label>پیکنگ <input id="pack_${o.id}" type="number" value="${Number(o.packaging_cost||0)}" style="width:90px"></label><label>اشتہار <input id="ads_${o.id}" type="number" value="${Number(o.marketing_cost||0)}" style="width:90px"></label><label>COD <input id="cod_${o.id}" type="number" value="${Number(o.cod_fee||0)}" style="width:80px"></label><label>ریٹرن ریزرو <input id="ret_${o.id}" type="number" value="${Number(o.return_reserve||0)}" style="width:95px"></label><label>ڈیلیوری وصول <input id="del_${o.id}" type="number" value="${Number(o.delivery_fee||0)}" style="width:100px"></label><label>Markaz ID <input id="markaz_${o.id}" value="${esc(o.supplier_order_id||'')}" style="width:120px"></label><label>Tracking <input id="track_${o.id}" value="${esc(o.tracking_code||'')}" style="width:120px"></label></div><p>خالص منافع: <b>${money(o.profit||0)}</b></p><div class="row"><select id="st_${o.id}">${Object.entries(labels).map(([k,v])=>`<option value="${k}" ${o.status===k?'selected':''}>${v}</option>`).join("")}</select><button onclick="updateOrder('${o.id}')">اسٹیٹس/اخراجات محفوظ کریں</button><button class="secondary" onclick="notifyWhatsApp('${o.id}')">WhatsApp رابطہ</button></div><small>${new Date(o.created_at).toLocaleString()}</small></div>`).join("")||"ابھی کوئی آرڈر نہیں آیا۔";
+ $('orders').innerHTML=`<div class="card"><b>کاروباری خلاصہ</b><p>کل آرڈرز: ${(data||[]).length} | کل سیلز: ${money(gross)} | ریکارڈ شدہ منافع: ${money(net)}</p><small>منافع میں درستگی کے لیے تمام اخراجات درج کریں۔</small></div>`+(data||[]).map(o=>`<div class="card"><b>${esc(o.customer_name)} — ${esc(o.phone)}</b><p>${esc(o.address)}</p><p>${(o.items||[]).map(i=>`${esc(i.name)} ${i.size?('(سائز: '+esc(i.size)+')'):''} × ${i.quantity}`).join("، ")}</p><b>ادائیگی: ${esc(o.payment_method||"")} | ڈسکاؤنٹ: ${money(o.discount_amount||0)} | سامان: ${money(o.total)} | COD چارج/ڈیلیوری: ${money(o.delivery_fee||0)} | کل: ${money(Number(o.total||0)+Number(o.delivery_fee||0))}</b><div class="row"><label>Markaz خرچ <input id="sup_${o.id}" type="number" value="${Number(o.supplier_cost||0)}" style="width:105px"></label><label>کورئیر <input id="cour_${o.id}" type="number" value="${Number(o.courier_cost||0)}" style="width:90px"></label><label>پیکنگ <input id="pack_${o.id}" type="number" value="${Number(o.packaging_cost||0)}" style="width:90px"></label><label>اشتہار <input id="ads_${o.id}" type="number" value="${Number(o.marketing_cost||0)}" style="width:90px"></label><label>COD <input id="cod_${o.id}" type="number" value="${Number(o.cod_fee||0)}" style="width:80px"></label><label>ریٹرن ریزرو <input id="ret_${o.id}" type="number" value="${Number(o.return_reserve||0)}" style="width:95px"></label><label>ڈیلیوری وصول <input id="del_${o.id}" type="number" value="${Number(o.delivery_fee||0)}" style="width:100px"></label><label>Markaz ID <input id="markaz_${o.id}" value="${esc(o.supplier_order_id||'')}" style="width:120px"></label><label>Tracking <input id="track_${o.id}" value="${esc(o.tracking_code||'')}" style="width:120px"></label></div><p>خالص منافع: <b>${money(o.profit||0)}</b></p><div class="row"><select id="st_${o.id}">${Object.entries(labels).map(([k,v])=>`<option value="${k}" ${o.status===k?'selected':''}>${v}</option>`).join("")}</select><button onclick="updateOrder('${o.id}')">اسٹیٹس/اخراجات محفوظ کریں</button><button class="secondary" onclick="notifyWhatsApp('${o.id}')">WhatsApp رابطہ</button></div><small>${new Date(o.created_at).toLocaleString()}</small></div>`).join("")||"ابھی کوئی آرڈر نہیں آیا۔";
 }
 async function trackOrder(){
  const token=$('trackingToken').value.trim();
