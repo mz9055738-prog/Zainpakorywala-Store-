@@ -93,7 +93,7 @@ async function placeOrder(){
  });
  if(error)return alert("آرڈر نہیں بھیجا جا سکا: "+error.message);
  cart=[];renderCart();$('custName').value=$('custPhone').value=$('custAddress').value="";
- alert("آپ کا آرڈر موصول ہوگیا۔ آرڈر نمبر: "+data+"\nشکریہ!");
+ alert("آپ کا آرڈر موصول ہوگیا۔ محفوظ ٹریکنگ کوڈ: "+data+"\nاس کوڈ کو محفوظ رکھیں اور ٹریکنگ باکس میں درج کریں۔");
 }
 async function login(){let email=$('adminEmail').value,password=$('adminPassword').value;const {data,error}=await db.auth.signInWithPassword({email,password});if(error)alert("لاگ اِن نہیں ہوا: "+error.message);else await showAdmin(data.user)}
 function hideAdmin(){$('adminArea').classList.add('hidden');$('loginArea').classList.remove('hidden')}
