@@ -40,7 +40,7 @@ button{background:#087653;color:white;border:0;cursor:pointer}.secondary{backgro
  <div class="adminbox">
  <h3>نیا / تبدیل پروڈکٹ</h3>
  <input id="pId" type="hidden">
- <div class="row"><input id="pName" placeholder="پروڈکٹ کا نام"><input id="pCategory" placeholder="کیٹیگری"><input id="pPrice" type="number" min="0" placeholder="قیمت روپے"></div>
+ <div class="row"><input id="pName" placeholder="پروڈکٹ کا نام"><input id="pCategory" placeholder="کیٹیگری"><input id="pPrice" type="number" min="0" placeholder="فروخت قیمت روپے"><input id="pCost" type="number" min="0" placeholder="Markaz خرید قیمت روپے"></div>
  <div class="row"><input id="pImage" style="flex:1" placeholder="تصویر کا لنک (اختیاری)"></div>
  <textarea id="pDesc" style="width:98%" placeholder="تفصیل"></textarea><br>
  <label><input id="pActive" type="checkbox" checked> اسٹور میں دکھائیں</label><br>
@@ -103,11 +103,11 @@ async function showAdmin(user){
  await loadAdminProducts();await loadOrders();
 }
 async function logout(){await db.auth.signOut();hideAdmin()}
-function clearProduct(){['pId','pName','pCategory','pPrice','pImage','pDesc'].forEach(id=>$(id).value='');$('pActive').checked=true}
+function clearProduct(){['pId','pName','pCategory','pPrice','pCost','pImage','pDesc'].forEach(id=>$(id).value='');$('pActive').checked=true}
 async function saveProduct(){
- let id=$('pId').value, name=$('pName').value.trim(),category=$('pCategory').value.trim(),price=Number($('pPrice').value);
+ let id=$('pId').value, name=$('pName').value.trim(),category=$('pCategory').value.trim(),price=Number($('pPrice').value),cost_price=Number($('pCost').value||0);
  if(!name||!category||!Number.isFinite(price)||price<0)return alert("نام، کیٹیگری اور درست قیمت درج کریں۔");
- let row={name,category,price,image_url:$('pImage').value.trim()||null,description:$('pDesc').value.trim(),is_active:$('pActive').checked};
+ let row={name,category,price,cost_price,image_url:$('pImage').value.trim()||null,description:$('pDesc').value.trim(),is_active:$('pActive').checked};
  let req=id?db.from("products").update(row).eq("id",id):db.from("products").insert(row);
  const {error}=await req;if(error)return alert(error.message);clearProduct();await loadProducts();await loadAdminProducts();alert("پروڈکٹ محفوظ ہوگیا۔");
 }
@@ -116,14 +116,15 @@ async function loadAdminProducts(){
  $('adminProducts').innerHTML=(data||[]).map(p=>`<div class="row card"><span>${esc(p.name)} — ${money(p.price)} (${p.is_active?'فعال':'بند'})</span><button class="secondary" onclick="editProduct('${p.id}')">تبدیل</button><button class="danger" onclick="deleteProduct('${p.id}')">ڈیلیٹ</button></div>`).join("")||"کوئی پروڈکٹ نہیں۔";
  window.adminProductData=data||[];
 }
-function editProduct(id){let p=window.adminProductData.find(x=>x.id===id);if(!p)return;$('pId').value=p.id;$('pName').value=p.name;$('pCategory').value=p.category;$('pPrice').value=p.price;$('pImage').value=p.image_url||'';$('pDesc').value=p.description||'';$('pActive').checked=p.is_active;window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})}
+function editProduct(id){let p=window.adminProductData.find(x=>x.id===id);if(!p)return;$('pId').value=p.id;$('pName').value=p.name;$('pCategory').value=p.category;$('pPrice').value=p.price;$('pCost').value=p.cost_price||0;$('pImage').value=p.image_url||'';$('pDesc').value=p.description||'';$('pActive').checked=p.is_active;window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})}
 async function deleteProduct(id){if(!confirm("کیا یہ پروڈکٹ ڈیلیٹ کرنا ہے؟"))return;const {error}=await db.from("products").delete().eq("id",id);if(error)alert(error.message);else{await loadProducts();await loadAdminProducts()}}
 async function loadOrders(){
  const {data,error}=await db.from("orders").select("*").order("created_at",{ascending:false});if(error){$('orders').textContent=error.message;return}
  const labels={new:"نیا",accepted:"منظور",preparing:"تیاری",out_for_delivery:"راستے میں",delivered:"پہنچا دیا",cancelled:"منسوخ"};
- $('orders').innerHTML=(data||[]).map(o=>`<div class="card"><b>${esc(o.customer_name)} — ${esc(o.phone)}</b><p>${esc(o.address)}</p><p>${(o.items||[]).map(i=>`${esc(i.name)} × ${i.quantity}`).join("، ")}</p><b>${money(o.total)}</b><div class="row"><select id="st_${o.id}">${Object.entries(labels).map(([k,v])=>`<option value="${k}" ${o.status===k?'selected':''}>${v}</option>`).join("")}</select><button onclick="updateOrder('${o.id}')">اسٹیٹس محفوظ کریں</button></div><small>${new Date(o.created_at).toLocaleString()}</small></div>`).join("")||"ابھی کوئی آرڈر نہیں آیا۔";
+ window.orderData=data||[];
+ $('orders').innerHTML=(data||[]).map(o=>`<div class="card"><b>${esc(o.customer_name)} — ${esc(o.phone)}</b><p>${esc(o.address)}</p><p>${(o.items||[]).map(i=>`${esc(i.name)} × ${i.quantity}`).join("، ")}</p><b>سامان: ${money(o.total)} | کسٹمر ڈیلیوری: ${money(o.delivery_fee||0)} | کل: ${money(Number(o.total||0)+Number(o.delivery_fee||0))}</b><div class="row"><label>Markaz خرچ <input id="sup_${o.id}" type="number" value="${Number(o.supplier_cost||0)}" style="width:105px"></label><label>کورئیر <input id="cour_${o.id}" type="number" value="${Number(o.courier_cost||0)}" style="width:90px"></label><label>پیکنگ <input id="pack_${o.id}" type="number" value="${Number(o.packaging_cost||0)}" style="width:90px"></label><label>اشتہار <input id="ads_${o.id}" type="number" value="${Number(o.marketing_cost||0)}" style="width:90px"></label><label>COD <input id="cod_${o.id}" type="number" value="${Number(o.cod_fee||0)}" style="width:80px"></label><label>ریٹرن ریزرو <input id="ret_${o.id}" type="number" value="${Number(o.return_reserve||0)}" style="width:95px"></label><label>ڈیلیوری وصول <input id="del_${o.id}" type="number" value="${Number(o.delivery_fee||0)}" style="width:100px"></label><label>Markaz ID <input id="markaz_${o.id}" value="${esc(o.supplier_order_id||'')}" style="width:120px"></label><label>Tracking <input id="track_${o.id}" value="${esc(o.tracking_code||'')}" style="width:120px"></label></div><p>خالص منافع: <b>${money(o.profit||0)}</b></p><div class="row"><select id="st_${o.id}">${Object.entries(labels).map(([k,v])=>`<option value="${k}" ${o.status===k?'selected':''}>${v}</option>`).join("")}</select><button onclick="updateOrder('${o.id}')">اسٹیٹس محفوظ کریں</button></div><small>${new Date(o.created_at).toLocaleString()}</small></div>`).join("")||"ابھی کوئی آرڈر نہیں آیا۔";
 }
-async function updateOrder(id){let status=$('st_'+id).value;const {error}=await db.from("orders").update({status}).eq("id",id);if(error)alert(error.message);else{alert("آرڈر اسٹیٹس تبدیل ہوگیا۔");loadOrders()}}
+async function updateOrder(id){let status=$('st_'+id).value;let supplier_cost=Number($('sup_'+id).value||0),courier_cost=Number($('cour_'+id).value||0),packaging_cost=Number($('pack_'+id).value||0),marketing_cost=Number($('ads_'+id).value||0),cod_fee=Number($('cod_'+id).value||0),return_reserve=Number($('ret_'+id).value||0),delivery_fee=Number($('del_'+id).value||0),supplier_order_id=$('markaz_'+id).value.trim(),tracking_code=$('track_'+id).value.trim();let order=(window.orderData||[]).find(x=>x.id===id);let profit=Number(order?.total||0)+delivery_fee-supplier_cost-courier_cost-packaging_cost-marketing_cost-cod_fee-return_reserve;const {error}=await db.from('orders').update({status,supplier_cost,courier_cost,packaging_cost,marketing_cost,cod_fee,return_reserve,delivery_fee,supplier_order_id,tracking_code,profit}).eq('id',id);if(error)alert(error.message);else{alert('آرڈر اور منافع محفوظ ہوگئے۔');loadOrders()}}
 init();
 </script>
 </body></html>
