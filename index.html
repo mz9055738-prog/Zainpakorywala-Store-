@@ -28,6 +28,7 @@ button{background:#087653;color:white;border:0;cursor:pointer}.secondary{backgro
 <textarea id="custAddress" rows="2" style="width:98%" placeholder="مکمل پتہ"></textarea><div class="row"><label>ادائیگی: <select id="paymentMethod"><option value="Cash on Delivery">Cash on Delivery — سامان ملنے پر ادائیگی</option></select></label></div><br>
 <button onclick="placeOrder()">آرڈر بھیجیں</button>
 </section>
+<section class="panel"><h2>آرڈر ٹریک کریں</h2><p class="muted">آرڈر دینے کے بعد ملنے والا محفوظ ٹریکنگ کوڈ درج کریں۔</p><div class="row"><input id="trackingToken" placeholder="Tracking Code / آرڈر ٹوکن" style="flex:1"><button onclick="trackOrder()">ٹریک کریں</button></div><div id="trackingResult"></div></section>
 <section class="panel">
 <h2>ایڈمن پینل</h2>
 <div id="loginArea">
