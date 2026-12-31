@@ -40,7 +40,7 @@ button{background:#087653;color:white;border:0;cursor:pointer}.secondary{backgro
  <div class="adminbox">
  <h3>نیا / تبدیل پروڈکٹ</h3>
  <input id="pId" type="hidden">
- <div class="row"><input id="pName" placeholder="پروڈکٹ کا نام"><input id="pCategory" placeholder="کیٹیگری"><input id="pPrice" type="number" min="0" placeholder="فروخت قیمت روپے"><input id="pCost" type="number" min="0" placeholder="Markaz خرید قیمت روپے"></div>
+ <div class="row"><input id="pName" placeholder="پروڈکٹ کا نام"><input id="pCategory" placeholder="کیٹیگری"><input id="pPrice" type="number" min="0" placeholder="فروخت قیمت روپے"><input id="pCost" type="number" min="0" placeholder="Markaz خرید قیمت روپے"><input id="pSizes" placeholder="سائز: Small, Medium, Large, X-Large"></div>
  <div class="row"><input id="pImage" style="flex:1" placeholder="تصویر کا لنک (اختیاری)"></div>
  <textarea id="pDesc" style="width:98%" placeholder="تفصیل"></textarea><br>
  <label><input id="pActive" type="checkbox" checked> اسٹور میں دکھائیں</label><br>
@@ -76,14 +76,14 @@ function renderProducts(){
  const arr=products.filter(p=>(!cat||p.category===cat)&&(`${p.name} ${p.description||''}`.toLowerCase().includes(q)));
  $('products').innerHTML=arr.map(p=>`<article class="card">${p.image_url?`<img src="${esc(p.image_url)}" onerror="this.style.display='none'">`:''}<h3>${esc(p.name)}</h3><div class="muted">${esc(p.category||'')}</div><p>${esc(p.description||'')}</p><div class="price">${money(p.price)}</div><button onclick="addCart('${p.id}')">کارٹ میں ڈالیں</button></article>`).join("")||"<p>فی الحال کوئی پروڈکٹ موجود نہیں۔</p>";
 }
-function addCart(id){let p=products.find(x=>x.id===id);if(!p)return;let x=cart.find(x=>x.id===id);if(x)x.qty++;else cart.push({...p,qty:1});renderCart()}
+function addCart(id){let p=products.find(x=>x.id===id);if(!p)return;let size=null;if((p.available_sizes||[]).length){size=prompt('سائز منتخب کریں: '+p.available_sizes.join(', '));if(!size)return;size=size.trim();if(!p.available_sizes.includes(size))return alert('درست سائز منتخب کریں۔');}let x=cart.find(x=>x.id===id&&x.selected_size===size);if(x)x.qty++;else cart.push({...p,qty:1,selected_size:size});renderCart()}
 function renderCart(){$('cart').innerHTML=cart.length?cart.map(x=>`<div class="row">${esc(x.name)} — ${x.qty} × ${money(x.price)} <button class="secondary" onclick="changeQty('${x.id}',-1)">−</button><button class="secondary" onclick="changeQty('${x.id}',1)">+</button></div>`).join("")+`<b>کل: ${money(cart.reduce((s,x)=>s+x.price*x.qty,0))}</b>`:"ابھی کارٹ خالی ہے۔"}
 function changeQty(id,d){let x=cart.find(x=>x.id===id);if(!x)return;x.qty+=d;if(x.qty<1)cart=cart.filter(y=>y.id!==id);renderCart()}
 async function placeOrder(){
  if(!cart.length)return alert("پہلے سامان کارٹ میں ڈالیں۔");
  let name=$('custName').value.trim(),phone=$('custPhone').value.trim(),address=$('custAddress').value.trim();
  if(!name||!phone||!address)return alert("نام، فون اور پتہ مکمل لکھیں۔");
- let items=cart.map(x=>({product_id:x.id,quantity:x.qty}));
+ let items=cart.map(x=>({product_id:x.id,quantity:x.qty,size:x.selected_size||null}));
  const {data,error}=await db.rpc("place_store_order",{
   p_customer_name:name,
   p_phone:phone,
