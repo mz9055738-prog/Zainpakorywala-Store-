@@ -65,7 +65,7 @@ async function init(){
 }
 async function loadProducts(){
  const {data,error}=await db.from("products").select("*").eq("is_active",true).order("created_at",{ascending:false});
- if(error){note("ڈیٹابیس ابھی تیار نہیں۔ پہلے setup.sql ایک مرتبہ Supabase SQL Editor میں Run کریں۔ ("+error.message+")");return}
+ if(error){note("سامان لوڈ نہیں ہو سکا: "+error.message);return}
  products=data||[];const cats=[...new Set(products.map(p=>p.category).filter(Boolean))];
  $('category').innerHTML='<option value="">تمام کیٹیگریز</option>'+cats.map(c=>`<option>${esc(c)}</option>`).join("");
  renderProducts();note("اسٹور تیار ہے۔ سامان منتخب کرکے آرڈر کریں۔");
@@ -83,12 +83,16 @@ async function placeOrder(){
  if(!cart.length)return alert("پہلے سامان کارٹ میں ڈالیں۔");
  let name=$('custName').value.trim(),phone=$('custPhone').value.trim(),address=$('custAddress').value.trim();
  if(!name||!phone||!address)return alert("نام، فون اور پتہ مکمل لکھیں۔");
- let items=cart.map(x=>({product_id:x.id,name:x.name,price:Number(x.price),quantity:x.qty}));
- let total=cart.reduce((s,x)=>s+Number(x.price)*x.qty,0);
- const {error}=await db.from("orders").insert({customer_name:name,phone,address,items,total,status:"new"});
+ let items=cart.map(x=>({product_id:x.id,quantity:x.qty}));
+ const {data,error}=await db.rpc("place_store_order",{
+  p_customer_name:name,
+  p_phone:phone,
+  p_address:address,
+  p_items:items
+ });
  if(error)return alert("آرڈر نہیں بھیجا جا سکا: "+error.message);
  cart=[];renderCart();$('custName').value=$('custPhone').value=$('custAddress').value="";
- alert("آپ کا آرڈر موصول ہوگیا۔ شکریہ!");
+ alert("آپ کا آرڈر موصول ہوگیا۔ آرڈر نمبر: "+data+"\nشکریہ!");
 }
 async function login(){let email=$('adminEmail').value,password=$('adminPassword').value;const {data,error}=await db.auth.signInWithPassword({email,password});if(error)alert("لاگ اِن نہیں ہوا: "+error.message);else await showAdmin(data.user)}
 function hideAdmin(){$('adminArea').classList.add('hidden');$('loginArea').classList.remove('hidden')}
