@@ -122,6 +122,14 @@ footer{max-width:none;background:#eaf2ec;border-top:1px solid #dce9df;padding:25
 #backToTop.show{opacity:1;visibility:visible;transform:translateY(0)}
 #backToTop:focus-visible{outline:3px solid #f2c653;outline-offset:4px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}#backToTop{transition:none}}
+
+/* Customer information and policy sections */
+.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.info-card{background:#f7fbf8;border:1px solid #e1ece5;border-radius:14px;padding:16px}
+.info-card h3{margin:0 0 7px;color:#075b43}
+.info-card p{margin:0;color:#586b61;font-size:14px}
+.policy-note{background:#fff9e8;border:1px solid #f0dfaa;border-radius:12px;padding:12px 14px;color:#665322;font-size:13px;margin-top:12px}
+@media(max-width:600px){.info-grid{grid-template-columns:1fr}.info-card{padding:14px}#backToTop{bottom:132px;right:14px}}
 </style>
 </head>
 <body>
@@ -189,6 +197,22 @@ footer{max-width:none;background:#eaf2ec;border-top:1px solid #dce9df;padding:25
     <details style="padding:14px 16px;border:1px solid #e1ece5;border-radius:13px;background:#fbfdfb"><summary style="cursor:pointer;color:#075b43;font-weight:700">کیا پیشگی ادائیگی پر رعایت ملتی ہے؟</summary><p style="margin:10px 0 0;color:#586b61">پیشگی ادائیگی کی رعایت، اگر چیک آؤٹ پر دکھائی جائے، تو اسی کے مطابق لاگو ہوگی۔</p></details>
     <details style="padding:14px 16px;border:1px solid #e1ece5;border-radius:13px;background:#fbfdfb"><summary style="cursor:pointer;color:#075b43;font-weight:700">آرڈر کے بارے میں رابطہ کیسے کریں؟</summary><p style="margin:10px 0 0;color:#586b61">آرڈر یا رہنمائی کے لیے ویب سائٹ پر موجود WhatsApp رابطہ بٹن استعمال کریں۔</p></details>
   </div>
+</section>
+
+
+<section class="panel" id="about-store">
+  <h2>زین ڈیلیوری اسٹور کے بارے میں</h2>
+  <p style="margin:0;color:#586b61">زین ڈیلیوری اسٹور پر آپ گھر بیٹھے دستیاب پروڈکٹس دیکھ سکتے ہیں، اپنی پسند کا سامان کارٹ میں شامل کر سکتے ہیں اور آسانی سے آرڈر بھیج سکتے ہیں۔ کسی پروڈکٹ یا آرڈر کے بارے میں سوال ہو تو WhatsApp پر رابطہ کریں۔</p>
+</section>
+<section class="panel" id="store-policies">
+  <h2>ڈیلیوری، ریٹرن اور کسٹمر سپورٹ</h2>
+  <div class="info-grid">
+    <div class="info-card"><h3>🚚 ڈیلیوری</h3><p>آرڈر بھیجنے کے بعد ڈیلیوری کی دستیابی اور متوقع وقت کی تصدیق WhatsApp پر حاصل کریں۔ درست فون نمبر اور مکمل پتہ درج کریں۔</p></div>
+    <div class="info-card"><h3>↩️ ریٹرن یا مسئلہ</h3><p>غلط، خراب یا مسئلہ والی پروڈکٹ موصول ہو تو استعمال سے پہلے تصاویر کے ساتھ WhatsApp پر رابطہ کریں۔ ریٹرن یا تبدیلی کی منظوری پروڈکٹ اور آرڈر کی جانچ کے بعد دی جائے گی۔</p></div>
+    <div class="info-card"><h3>💳 ادائیگی</h3><p>ادائیگی کے دستیاب طریقے چیک آؤٹ پر دکھائے جاتے ہیں۔ ایڈوانس ادائیگی کی رسید WhatsApp پر بھیجیں تاکہ تصدیق کی جا سکے۔</p></div>
+    <div class="info-card"><h3>💬 رابطہ اور مدد</h3><p>آرڈر، پروڈکٹ یا شکایت کے لیے ہماری سپورٹ سے براہِ راست WhatsApp پر رابطہ کریں۔</p><a href="https://wa.me/923261137286" target="_blank" rel="noopener" style="display:inline-block;margin-top:9px;color:#087653;font-weight:800">WhatsApp پر رابطہ کریں ←</a></div>
+  </div>
+  <div class="policy-note">اہم: کسی بھی ریٹرن یا تبدیلی سے پہلے WhatsApp پر اجازت اور طریقۂ کار کی تصدیق ضرور کریں۔</div>
 </section>
 
 </main>
