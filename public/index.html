@@ -167,6 +167,20 @@ footer{max-width:none;background:#eaf2ec;border-top:1px solid #dce9df;padding:25
 .admin-stat span{font-size:12px;color:#65766b}
 @media(max-width:600px){.admin-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-box{padding:13px}.category-tiles{margin-inline:-3px}}
 
+
+#visitorStats{margin:14px 0 20px;padding:16px;border:1px solid #d9eadf;border-radius:16px;background:linear-gradient(145deg,#f5fbf7,#fff)}
+.visitor-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0}
+.visitor-stat{background:#fff;border:1px solid #e0ece4;border-radius:12px;padding:12px;text-align:center}
+.visitor-stat b{display:block;font-size:23px;color:#075b43}
+.visitor-stat span{font-size:12px;color:#63766b}
+.visitor-table-wrap{overflow-x:auto}
+.visitor-table{width:100%;border-collapse:collapse;min-width:690px;background:#fff;border-radius:12px;overflow:hidden}
+.visitor-table th,.visitor-table td{padding:9px 10px;border-bottom:1px solid #edf2ee;text-align:right;font-size:13px;white-space:nowrap}
+.visitor-table th{background:#eaf5ed;color:#174b38}
+.visitor-live{display:inline-flex;align-items:center;gap:6px;color:#087653;font-size:12px;font-weight:700}
+.visitor-live:before{content:"";width:8px;height:8px;border-radius:50%;background:#20a464;box-shadow:0 0 0 4px #20a46420}
+@media(max-width:600px){.visitor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#visitorStats{padding:11px}}
+
 </style>
 </head>
 <body>
@@ -206,7 +220,14 @@ footer{max-width:none;background:#eaf2ec;border-top:1px solid #dce9df;padding:25
 </div>
 <div id="adminArea" class="hidden">
  <div id="adminOverview" class="admin-overview"></div>
- <div class="row"><b id="adminIdentity"></b><button class="secondary" onclick="logout()">لاگ آؤٹ</button><button onclick="loadOrders()">آرڈرز تازہ کریں</button></div>
+  <section id="visitorStats" class="adminbox">
+  <div class="row" style="justify-content:space-between"><h3 style="margin:0">📊 اسٹور وزٹرز / وزٹ رپورٹ</h3><button class="secondary" type="button" onclick="loadVisitorStats()">ابھی ریفریش کریں</button></div>
+  <p class="muted">اعداد و شمار ہر 30 سیکنڈ بعد اپڈیٹ ہوں گے۔ آن لائن سے مراد گزشتہ 5 منٹ میں آنے والے سیشنز ہیں۔</p>
+  <div id="visitorStatsCards" class="visitor-grid"><div class="muted">وزٹر رپورٹ لوڈ ہو رہی ہے…</div></div>
+  <div class="row" style="justify-content:space-between"><b>حالیہ 100 وزٹس</b><span class="visitor-live">لائیو مانیٹرنگ</span></div>
+  <div id="visitorRecent" class="visitor-table-wrap"><p class="muted">تفصیلات لوڈ ہو رہی ہیں…</p></div>
+ </section>
+<div class="row"><b id="adminIdentity"></b><button class="secondary" onclick="logout()">لاگ آؤٹ</button><button onclick="loadOrders()">آرڈرز تازہ کریں</button></div>
  <div class="adminbox">
  <h3>نیا / تبدیل پروڈکٹ</h3>
  <input id="pId" type="hidden">
@@ -344,6 +365,31 @@ function renderAdminOverview(){
  el.innerHTML='<div class="admin-stat"><b>'+orders.length+'</b><span>کل آرڈرز</span></div><div class="admin-stat"><b>'+count("new")+'</b><span>نئے آرڈرز</span></div><div class="admin-stat"><b>'+count("delivered")+'</b><span>ڈیلیور شدہ</span></div><div class="admin-stat"><b>'+prods.filter(p=>p.is_active).length+'</b><span>فعال پروڈکٹس</span></div>';
 }
 
+
+async function recordStoreVisit(){
+ if(isAdminRoute())return;
+ try{
+  const getId=(key)=>{let value=localStorage.getItem(key);if(!value){value=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));localStorage.setItem(key,value)}return value};
+  let session=sessionStorage.getItem("zds_visit_session");
+  if(!session){session=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));sessionStorage.setItem("zds_visit_session",session)}
+  const ua=navigator.userAgent||"";
+  const device=/iPad|Tablet|PlayBook|Silk/i.test(ua)?"tablet":(/Mobi|Android|iPhone|iPod/i.test(ua)?"mobile":"desktop");
+  const browser=/Edg\//.test(ua)?"Edge":/OPR\//.test(ua)?"Opera":/Firefox\//.test(ua)?"Firefox":/SamsungBrowser\//.test(ua)?"Samsung Internet":/Chrome\//.test(ua)?"Chrome":/Safari\//.test(ua)?"Safari":"Other";
+  let referrer=null;try{if(document.referrer)referrer=new URL(document.referrer).hostname.slice(0,500)}catch(_){}
+  await db.from("store_visits").insert({visitor_id:getId("zds_visitor_id"),session_id:session,page_path:(location.pathname||"/").slice(0,300),referrer,device_type:device,browser});
+ }catch(e){console.debug("Visitor analytics unavailable",e)}
+}
+async function loadVisitorStats(){
+ const cards=$("visitorStatsCards"),recent=$("visitorRecent");if(!cards||!recent)return;
+ cards.innerHTML='<span class="muted">رپورٹ اپڈیٹ ہو رہی ہے…</span>';
+ const {data,error}=await db.rpc("get_store_visitor_stats");
+ if(error){cards.textContent="وزٹر رپورٹ دستیاب نہیں: "+error.message;return}
+ const n=v=>Number(v||0).toLocaleString("en-PK");
+ cards.innerHTML='<div class="visitor-stat"><b>'+n(data.total_visits)+'</b><span>کل وزٹس</span></div><div class="visitor-stat"><b>'+n(data.unique_visitors)+'</b><span>منفرد وزٹرز</span></div><div class="visitor-stat"><b>'+n(data.today_visits)+'</b><span>آج کے وزٹس</span></div><div class="visitor-stat"><b>'+n(data.online_now)+'</b><span>ابھی فعال سیشنز</span></div>';
+ const rows=Array.isArray(data.recent_visits)?data.recent_visits:[];
+ recent.innerHTML=rows.length?'<table class="visitor-table"><thead><tr><th>وقت</th><th>وزٹر ID</th><th>ڈیوائس</th><th>براؤزر</th><th>صفحہ</th><th>کہاں سے آیا</th></tr></thead><tbody>'+rows.map(v=>'<tr><td>'+esc(new Date(v.created_at).toLocaleString("ur-PK",{timeZone:"Asia/Karachi"}))+'</td><td>'+esc(v.visitor||"—")+'</td><td>'+esc(({mobile:"موبائل",tablet:"ٹیبلٹ",desktop:"کمپیوٹر",unknown:"نامعلوم"})[v.device_type]||v.device_type||"—")+'</td><td>'+esc(v.browser||"—")+'</td><td>'+esc(v.page_path||"/")+'</td><td>'+esc(v.referrer||"براہِ راست")+'</td></tr>').join("")+'</tbody></table>':'<p class="muted">ابھی کوئی وزٹ ریکارڈ نہیں ہوا۔</p>';
+}
+
 function money(n){return "Rs. "+Number(n||0).toLocaleString("en-PK")}
 function isAdminRoute(){return location.hash==="#admin"}
 function syncAdminVisibility(){
@@ -415,13 +461,15 @@ async function placeOrder(){
  const msg="السلام علیکم، میں نے زین ڈیلیوری اسٹور پر آرڈر دیا ہے۔ ٹریکنگ کوڈ: "+data+(payment==="Advance Transfer"?"۔ براہ کرم پیشگی ادائیگی کی تفصیل بھیج دیں۔":"۔ ادائیگی Cash on Delivery ہے۔");window.open("https://wa.me/923261137286?text="+encodeURIComponent(msg),"_blank");if(submitButton){submitButton.disabled=false;submitButton.textContent="آرڈر بھیجیں";}
 }
 async function login(){let email=$('adminEmail').value,password=$('adminPassword').value;const {data,error}=await db.auth.signInWithPassword({email,password});if(error)alert("لاگ اِن نہیں ہوا: "+error.message);else await showAdmin(data.user)}
-function hideAdmin(){$('adminArea').classList.add('hidden');$('loginArea').classList.remove('hidden');syncAdminVisibility()}
+function hideAdmin(){if(window.visitorStatsTimer){clearInterval(window.visitorStatsTimer);window.visitorStatsTimer=null;}$('adminArea').classList.add('hidden');$('loginArea').classList.remove('hidden');syncAdminVisibility()}
 async function showAdmin(user){
  if(!isAdminRoute()){syncAdminVisibility();return}
  const {data,error}=await db.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();
  if(error||!data){await db.auth.signOut();alert("یہ اکاؤنٹ ایڈمن کے طور پر منظور نہیں۔");return}
  $('loginArea').classList.add('hidden');$('adminArea').classList.remove('hidden');$('adminIdentity').textContent=user.email;
- await loadAdminProducts();await loadOrders();
+ await loadAdminProducts();await loadOrders();await loadVisitorStats();
+ if(window.visitorStatsTimer)clearInterval(window.visitorStatsTimer);
+ window.visitorStatsTimer=setInterval(()=>{if(isAdminRoute()&&!$("adminArea").classList.contains("hidden"))loadVisitorStats()},30000);
 }
 async function logout(){await db.auth.signOut();hideAdmin()}
 function clearProduct(){['pId','pName','pCategory','pPrice','pCost','pSizes','pImage','pImages','pDesc'].forEach(id=>$(id).value='');$('pActive').checked=true}
