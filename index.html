@@ -6,7 +6,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3f5f7;color:#17202a}
-header{background:#075b43;color:white;padding:18px;text-align:center}.wa-float{position:fixed;left:16px;bottom:18px;z-index:99;border-radius:28px;padding:13px 18px;background:#128c4a;color:#fff;text-decoration:none;box-shadow:0 3px 12px #0003;font-weight:bold}header h1{margin:0 0 6px}
+header{background:#075b43;color:white;padding:18px;text-align:center}.cart-float{position:fixed;right:16px;bottom:18px;z-index:99;border-radius:28px;padding:13px 18px;background:#075b43;color:#fff;text-decoration:none;box-shadow:0 3px 12px #0003;font-weight:bold}.cart-float span{display:inline-block;min-width:22px;text-align:center;background:#f4c542;color:#17202a;border-radius:20px;padding:2px 6px;margin-right:4px}#cartToast{display:none;position:fixed;right:16px;bottom:76px;z-index:100;background:#17202a;color:#fff;padding:12px 16px;border-radius:10px;box-shadow:0 3px 12px #0003;max-width:85vw}.wa-float{position:fixed;left:16px;bottom:18px;z-index:99;border-radius:28px;padding:13px 18px;background:#128c4a;color:#fff;text-decoration:none;box-shadow:0 3px 12px #0003;font-weight:bold}header h1{margin:0 0 6px}
 main{max-width:1050px;margin:18px auto;padding:0 12px}.bar,.panel,.card{background:white;border-radius:12px;padding:14px;margin-bottom:14px;box-shadow:0 2px 8px #0000000c}
 input,textarea,select,button{font:inherit;padding:11px;border:1px solid #ccd3d8;border-radius:8px;margin:4px;max-width:100%}
 button{background:#087653;color:white;border:0;cursor:pointer}.secondary{background:#44515c}.danger{background:#b83232}
@@ -15,6 +15,8 @@ button{background:#087653;color:white;border:0;cursor:pointer}.secondary{backgro
 </head>
 <body>
 <a class="wa-float" href="https://wa.me/923261137286" target="_blank" rel="noopener">WhatsApp رابطہ</a>
+<a class="cart-float" href="#cartPanel">🛒 کارٹ <span id="cartCount">0</span></a>
+<div id="cartToast" role="status" aria-live="polite"></div>
 <header><h1>زین ڈیلیوری اسٹور</h1><div>گھر بیٹھے آرڈر کریں</div></header>
 <main>
 <div id="notice">اسٹور لوڈ ہو رہا ہے…</div>
@@ -22,7 +24,7 @@ button{background:#087653;color:white;border:0;cursor:pointer}.secondary{backgro
  <div class="row"><input id="search" placeholder="پروڈکٹ تلاش کریں…" oninput="renderProducts()"><select id="category" onchange="renderProducts()"><option value="">تمام کیٹیگریز</option></select></div>
 </section>
 <h2>دستیاب سامان</h2><section id="products" class="grid"></section>
-<section class="panel">
+<section class="panel" id="cartPanel">
 <h2>آپ کا کارٹ</h2><div id="cart">ابھی کارٹ خالی ہے۔</div>
 <h3>آرڈر کی تفصیل</h3>
 <div class="row"><input id="custName" placeholder="آپ کا نام"><input id="custPhone" placeholder="موبائل نمبر"></div>
@@ -78,8 +80,9 @@ function renderProducts(){
  const arr=products.filter(p=>(!cat||p.category===cat)&&(`${p.name} ${p.description||''}`.toLowerCase().includes(q)));
  $('products').innerHTML=arr.map(p=>`<article class="card">${p.image_url?`<img src="${esc(p.image_url)}" onerror="this.style.display='none'">`:''}<h3>${esc(p.name)}</h3><div class="muted">${esc(p.category||'')}</div><p>${esc(p.description||'')}</p><div class="price">${money(p.price)}</div><button onclick="addCart('${p.id}')">کارٹ میں ڈالیں</button></article>`).join("")||"<p>فی الحال کوئی پروڈکٹ موجود نہیں۔</p>";
 }
-function addCart(id){let p=products.find(x=>x.id===id);if(!p)return;let size=null;if((p.available_sizes||[]).length){size=prompt('سائز منتخب کریں: '+p.available_sizes.join(', '));if(!size)return;size=size.trim();if(!p.available_sizes.includes(size))return alert('درست سائز منتخب کریں۔');}let x=cart.find(x=>x.id===id&&x.selected_size===size);if(x)x.qty++;else cart.push({...p,qty:1,selected_size:size});renderCart()}
-function renderCart(){$("advanceDetails").style.display=$("paymentMethod").value==="Advance Transfer"?"block":"none";const sub=cart.reduce((s,x)=>s+x.price*x.qty,0),pre=$('paymentMethod').value==='Advance Transfer',discount=pre?Math.round(sub*0.05*100)/100:0,extra=pre?0:(cart.length?100:0);$('cart').innerHTML=cart.length?cart.map(x=>`<div class="row">${esc(x.name)} ${x.selected_size?('(سائز: '+esc(x.selected_size)+')'):''} — ${x.qty} × ${money(x.price)} <button class="secondary" onclick="changeQty('${x.id}',-1)">−</button><button class="secondary" onclick="changeQty('${x.id}',1)">+</button></div>`).join("")+`<p>سامان کی قیمت: ${money(sub)}</p><p>ڈسکاؤنٹ: − ${money(discount)}</p><p>COD اضافی چارج: ${money(extra)}</p><b>قابلِ ادائیگی: ${money(sub-discount+extra)}</b>`:"ابھی کارٹ خالی ہے۔"}
+function showCartFeedback(message){const el=$("cartToast");if(!el)return;el.textContent=message;el.style.display="block";clearTimeout(window.cartToastTimer);window.cartToastTimer=setTimeout(()=>{el.style.display="none"},2600)}
+function addCart(id){try{let p=products.find(x=>String(x.id)===String(id));if(!p){showCartFeedback("یہ پروڈکٹ دستیاب نہیں، صفحہ ریفریش کریں۔");return}let size=null;if((p.available_sizes||[]).length){size=prompt("سائز منتخب کریں: "+p.available_sizes.join(", "));if(!size)return;size=size.trim();if(!p.available_sizes.includes(size)){alert("درست سائز منتخب کریں۔");return}}let x=cart.find(x=>String(x.id)===String(id)&&x.selected_size===size);if(x)x.qty++;else cart.push({...p,qty:1,selected_size:size});renderCart();$("cartCount").textContent=cart.reduce((n,item)=>n+item.qty,0);showCartFeedback("✓ "+p.name+" کارٹ میں شامل ہوگیا۔");}catch(e){console.error("Add to cart failed",e);showCartFeedback("کارٹ میں شامل نہیں ہو سکا: "+(e.message||"دوبارہ کوشش کریں"));}}
+function renderCart(){$("advanceDetails").style.display=$("paymentMethod").value==="Advance Transfer"?"block":"none";if($("cartCount"))$("cartCount").textContent=cart.reduce((n,item)=>n+item.qty,0);const sub=cart.reduce((s,x)=>s+x.price*x.qty,0),pre=$('paymentMethod').value==='Advance Transfer',discount=pre?Math.round(sub*0.05*100)/100:0,extra=pre?0:(cart.length?100:0);$('cart').innerHTML=cart.length?cart.map(x=>`<div class="row">${esc(x.name)} ${x.selected_size?('(سائز: '+esc(x.selected_size)+')'):''} — ${x.qty} × ${money(x.price)} <button class="secondary" onclick="changeQty('${x.id}',-1)">−</button><button class="secondary" onclick="changeQty('${x.id}',1)">+</button></div>`).join("")+`<p>سامان کی قیمت: ${money(sub)}</p><p>ڈسکاؤنٹ: − ${money(discount)}</p><p>COD اضافی چارج: ${money(extra)}</p><b>قابلِ ادائیگی: ${money(sub-discount+extra)}</b>`:"ابھی کارٹ خالی ہے۔"}
 function changeQty(id,d){let x=cart.find(x=>x.id===id);if(!x)return;x.qty+=d;if(x.qty<1)cart=cart.filter(y=>y.id!==id);renderCart()}
 async function placeOrder(){
  if(!cart.length)return alert("پہلے سامان کارٹ میں ڈالیں۔");
