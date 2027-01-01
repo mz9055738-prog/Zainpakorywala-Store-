@@ -155,7 +155,7 @@ footer{max-width:none;background:#eaf2ec;border-top:1px solid #dce9df;padding:25
 <button onclick="placeOrder()">آرڈر بھیجیں</button>
 </section>
 <section class="panel"><h2>آرڈر ٹریک کریں</h2><p class="muted">آرڈر دینے کے بعد ملنے والا محفوظ ٹریکنگ کوڈ درج کریں۔</p><div class="row"><input id="trackingToken" placeholder="Tracking Code / آرڈر ٹوکن" style="flex:1"><button onclick="trackOrder()">ٹریک کریں</button></div><div id="trackingResult"></div></section>
-<section class="panel">
+<section class="panel hidden" id="adminSection" aria-label="صرف ایڈمن کے لیے">
 <h2>ایڈمن پینل</h2>
 <div id="loginArea">
  <p class="muted">صرف اسٹور ایڈمن لاگ اِن کرے۔</p>
@@ -225,9 +225,30 @@ let products=[], cart=[];
 const $=id=>document.getElementById(id);
 function note(s){$('notice').textContent=s}
 function money(n){return "Rs. "+Number(n||0).toLocaleString("en-PK")}
+function isAdminRoute(){return location.hash==="#admin"}
+function syncAdminVisibility(){
+ const section=$("adminSection");
+ if(!section)return;
+ section.classList.toggle("hidden",!isAdminRoute());
+}
 async function init(){
- try{await loadProducts();const {data:{session}}=await db.auth.getSession();if(session) await showAdmin(session.user);db.auth.onAuthStateChange((_e,s)=>{if(s) showAdmin(s.user);else hideAdmin()});}
- catch(e){note("کنکشن میں مسئلہ: "+e.message)}
+ try{
+  syncAdminVisibility();
+  await loadProducts();
+  const {data:{session}}=await db.auth.getSession();
+  if(session&&isAdminRoute()) await showAdmin(session.user);
+  db.auth.onAuthStateChange((_e,s)=>{
+   if(!isAdminRoute())return;
+   if(s) showAdmin(s.user);else hideAdmin();
+  });
+  window.addEventListener("hashchange",async()=>{
+   syncAdminVisibility();
+   if(isAdminRoute()){
+    const {data:{session}}=await db.auth.getSession();
+    if(session)await showAdmin(session.user);else hideAdmin();
+   }
+  });
+ }catch(e){note("کنکشن میں مسئلہ: "+e.message)}
 }
 async function loadProducts(){
  const {data,error}=await db.from("products").select("*").eq("is_active",true).order("created_at",{ascending:false});
@@ -274,8 +295,9 @@ async function placeOrder(){
  const msg="السلام علیکم، میں نے زین ڈیلیوری اسٹور پر آرڈر دیا ہے۔ ٹریکنگ کوڈ: "+data+(payment==="Advance Transfer"?"۔ براہ کرم پیشگی ادائیگی کی تفصیل بھیج دیں۔":"۔ ادائیگی Cash on Delivery ہے۔");window.open("https://wa.me/923261137286?text="+encodeURIComponent(msg),"_blank");if(submitButton){submitButton.disabled=false;submitButton.textContent="آرڈر بھیجیں";}
 }
 async function login(){let email=$('adminEmail').value,password=$('adminPassword').value;const {data,error}=await db.auth.signInWithPassword({email,password});if(error)alert("لاگ اِن نہیں ہوا: "+error.message);else await showAdmin(data.user)}
-function hideAdmin(){$('adminArea').classList.add('hidden');$('loginArea').classList.remove('hidden')}
+function hideAdmin(){$('adminArea').classList.add('hidden');$('loginArea').classList.remove('hidden');syncAdminVisibility()}
 async function showAdmin(user){
+ if(!isAdminRoute()){syncAdminVisibility();return}
  const {data,error}=await db.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();
  if(error||!data){await db.auth.signOut();alert("یہ اکاؤنٹ ایڈمن کے طور پر منظور نہیں۔");return}
  $('loginArea').classList.add('hidden');$('adminArea').classList.remove('hidden');$('adminIdentity').textContent=user.email;
