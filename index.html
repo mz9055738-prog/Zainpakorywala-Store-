@@ -28,7 +28,7 @@ button{background:#087653;color:white;border:0;cursor:pointer}.secondary{backgro
 <h2>آپ کا کارٹ</h2><div id="cart">ابھی کارٹ خالی ہے۔</div>
 <h3>آرڈر کی تفصیل</h3>
 <div class="row"><input id="custName" placeholder="آپ کا نام"><input id="custPhone" placeholder="موبائل نمبر"></div>
-<textarea id="custAddress" rows="2" style="width:98%" placeholder="مکمل پتہ"></textarea><div class="row"><label>ادائیگی: <select id="paymentMethod" onchange="renderCart()"><option value="Advance Transfer">پیشگی رقم بھیجیں — 5٪ ڈسکاؤنٹ</option><option value="Cash on Delivery">Cash on Delivery — 100 روپے اضافی</option></select></label></div><p class="muted">پیشگی ادائیگی منتخب کرنے پر آرڈر کے بعد WhatsApp پر رابطہ کریں؛ رقم بھیجنے کی تفصیل وہیں ملے گی۔ ادائیگی کی تصدیق کے بعد آرڈر منظور ہوگا۔</p><div id="advanceDetails" class="card"><b>پیشگی ادائیگی — Easypaisa / JazzCash</b><p>اکاؤنٹ نمبر: <b>03261137286</b></p><p>اکاؤنٹ کا نام: <b>محمد زین عباس</b></p><p class="muted">رقم بھیجنے کے بعد رسید WhatsApp پر بھیجیں۔ ادائیگی کی تصدیق کے بعد آرڈر منظور ہوگا۔</p></div><br>
+<textarea id="custAddress" rows="2" style="width:98%" placeholder="مکمل پتہ"></textarea><div class="row"><label>ادائیگی کا طریقہ منتخب کریں: <select id="paymentMethod" onchange="renderCart()"><option value="Cash on Delivery">کیش آن ڈلیوری — سامان ملنے پر ادائیگی</option><option value="Advance Transfer">ایڈوانس ادائیگی — 5٪ ڈسکاؤنٹ</option></select></label></div><p class="muted">کیش آن ڈلیوری: سامان وصول کرتے وقت ادائیگی کریں (100 روپے COD چارج)۔ ایڈوانس ادائیگی: Easypaisa یا JazzCash سے رقم بھیجیں اور 5٪ رعایت حاصل کریں۔</p><div id="advanceDetails" class="card"><b>پیشگی ادائیگی — Easypaisa / JazzCash</b><p>اکاؤنٹ نمبر: <b>03261137286</b></p><p>اکاؤنٹ کا نام: <b>محمد زین عباس</b></p><p class="muted">رقم بھیجنے کے بعد رسید WhatsApp پر بھیجیں۔ ادائیگی کی تصدیق کے بعد آرڈر منظور ہوگا۔</p></div><br>
 <button onclick="placeOrder()">آرڈر بھیجیں</button>
 </section>
 <section class="panel"><h2>آرڈر ٹریک کریں</h2><p class="muted">آرڈر دینے کے بعد ملنے والا محفوظ ٹریکنگ کوڈ درج کریں۔</p><div class="row"><input id="trackingToken" placeholder="Tracking Code / آرڈر ٹوکن" style="flex:1"><button onclick="trackOrder()">ٹریک کریں</button></div><div id="trackingResult"></div></section>
@@ -88,18 +88,21 @@ async function placeOrder(){
  if(!cart.length)return alert("پہلے سامان کارٹ میں ڈالیں۔");
  let name=$('custName').value.trim(),phone=$('custPhone').value.trim(),address=$('custAddress').value.trim();
  if(!name||!phone||!address)return alert("نام، فون اور پتہ مکمل لکھیں۔");
+ const payment=$("paymentMethod").value;
+ if(!["Cash on Delivery","Advance Transfer"].includes(payment))return alert("ادائیگی کا طریقہ منتخب کریں۔");
+ const submitButton=document.querySelector('button[onclick="placeOrder()"]');if(submitButton){submitButton.disabled=true;submitButton.textContent="آرڈر بھیجا جا رہا ہے…";}
  let items=cart.map(x=>({product_id:x.id,quantity:x.qty,size:x.selected_size||null}));
  const {data,error}=await db.rpc("place_store_order",{
   p_customer_name:name,
   p_phone:phone,
   p_address:address,
   p_items:items,
-  p_payment_method:$("paymentMethod").value
+  p_payment_method:payment
  });
- if(error)return alert("آرڈر نہیں بھیجا جا سکا: "+error.message);
+ if(error){if(submitButton){submitButton.disabled=false;submitButton.textContent="آرڈر بھیجیں";}return alert("آرڈر نہیں بھیجا جا سکا: "+error.message);}
  cart=[];renderCart();$('custName').value=$('custPhone').value=$('custAddress').value="";
  alert("آپ کا آرڈر موصول ہوگیا۔ محفوظ ٹریکنگ کوڈ: "+data+"\nاس کوڈ کو محفوظ رکھیں اور ٹریکنگ باکس میں درج کریں۔"+($("paymentMethod").value==="Advance Transfer"?"\n\nEasypaisa / JazzCash: 03261137286\nاکاؤنٹ نام: محمد زین عباس\n5٪ ڈسکاؤنٹ شامل ہے۔ ادائیگی کے بعد رسید WhatsApp پر بھیجیں۔":""));
- const payment=$("paymentMethod").value;const msg="السلام علیکم، میں نے زین ڈیلیوری اسٹور پر آرڈر دیا ہے۔ ٹریکنگ کوڈ: "+data+(payment==="Advance Transfer"?"۔ براہ کرم پیشگی ادائیگی کی تفصیل بھیج دیں۔":"۔ ادائیگی Cash on Delivery ہے۔");window.open("https://wa.me/923261137286?text="+encodeURIComponent(msg),"_blank");
+ const msg="السلام علیکم، میں نے زین ڈیلیوری اسٹور پر آرڈر دیا ہے۔ ٹریکنگ کوڈ: "+data+(payment==="Advance Transfer"?"۔ براہ کرم پیشگی ادائیگی کی تفصیل بھیج دیں۔":"۔ ادائیگی Cash on Delivery ہے۔");window.open("https://wa.me/923261137286?text="+encodeURIComponent(msg),"_blank");if(submitButton){submitButton.disabled=false;submitButton.textContent="آرڈر بھیجیں";}
 }
 async function login(){let email=$('adminEmail').value,password=$('adminPassword').value;const {data,error}=await db.auth.signInWithPassword({email,password});if(error)alert("لاگ اِن نہیں ہوا: "+error.message);else await showAdmin(data.user)}
 function hideAdmin(){$('adminArea').classList.add('hidden');$('loginArea').classList.remove('hidden')}
