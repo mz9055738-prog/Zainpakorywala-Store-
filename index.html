@@ -80,9 +80,46 @@ footer strong{color:var(--deep)}
 .mobile-nav{display:none}
 @media(max-width:600px){.catalog-tools{align-items:stretch;flex-direction:column;gap:3px}.catalog-tools select{width:100%;margin:0}.mobile-nav{position:fixed;display:grid;grid-template-columns:repeat(4,1fr);left:0;right:0;bottom:0;z-index:98;padding:7px 5px calc(7px + env(safe-area-inset-bottom));background:#fffffff2;border-top:1px solid #dcebe2;box-shadow:0 -5px 20px #123d2b16;backdrop-filter:blur(12px)}.mobile-nav a{display:flex;flex-direction:column;align-items:center;gap:1px;text-decoration:none;color:#174b38;font-size:11px;font-weight:700}.mobile-nav a span{font-size:18px;line-height:1.3}.cart-float,.wa-float{bottom:68px}#cartToast{bottom:125px}footer{margin-bottom:75px}}
 
+
+/* Premium 2027 storefront refinement */
+:root{--green:#087653;--deep:#063d30;--gold:#e9bd4d;--line:#e2ece5;--ink:#142b22;--muted:#718078}
+body{background:linear-gradient(180deg,#eef5f0 0,#f8faf8 420px,#f5f8f6 100%);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.top-ribbon{background:#032e23;color:#eaf8ef;text-align:center;padding:7px 12px;font-size:12px;letter-spacing:.15px}
+.top-ribbon b{color:#f4d477}
+header{padding-top:30px;padding-bottom:29px}
+.brand-mark{border-radius:20px;transform:rotate(-4deg)}
+header h1{letter-spacing:0}
+main{max-width:1240px}
+.hero{padding:30px;border:1px solid #ffffff20}
+.hero h2{line-height:1.45}
+.hero-actions a{padding:11px 18px;box-shadow:0 5px 14px #001c1428}
+.trust-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+.trust-item{padding:15px 12px;border-radius:16px;transition:transform .2s,box-shadow .2s}
+.trust-item:hover{transform:translateY(-3px);box-shadow:0 10px 25px #173d2c12}
+.bar{border-radius:16px;box-shadow:0 10px 28px #173d2c0d}
+.bar input,.bar select{min-height:47px}
+#products{gap:18px}
+#products .card{border-radius:18px;padding:13px;box-shadow:0 8px 24px #173d2c0c}
+.gallery-main{height:205px;background:linear-gradient(135deg,#f1f6f2,#e7f0e9)}
+#products .card h3{line-height:1.5}
+#products .card p{line-height:1.7}
+#products .card button{border-radius:12px;min-height:46px}
+.price{font-size:20px}
+.panel{border-radius:20px;padding:22px;box-shadow:0 9px 28px #173d2c0b}
+#cartPanel{border:1px solid #c9e3d3;background:linear-gradient(145deg,#fff,#f4fbf6)}
+#cart .row{padding:8px 10px;margin:5px 0;border:1px solid #edf2ee;border-radius:11px;background:#fff}
+#cartPanel input,#cartPanel textarea,#cartPanel select{min-height:46px}
+#cartPanel>button{min-width:180px;min-height:48px}
+#advanceDetails{border-radius:14px;padding:14px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #e9bd4d;outline-offset:2px}
+footer{max-width:none;background:#eaf2ec;border-top:1px solid #dce9df;padding:25px 16px 28px;margin-bottom:0}
+.mobile-nav{box-shadow:0 -8px 26px #123d2b18}
+@media(max-width:600px){.top-ribbon{font-size:11px}.hero{padding:21px 17px}.trust-strip{grid-template-columns:repeat(3,minmax(0,1fr))}.trust-item{padding:10px 3px}#products{gap:10px}.gallery-main{height:142px}.panel{padding:15px}}
+
 </style>
 </head>
 <body>
+<div class="top-ribbon">✨ <b>زین ڈیلیوری اسٹور</b> — آسان خریداری، محفوظ آرڈر، گھر تک ڈیلیوری</div>
 <a class="wa-float" href="https://wa.me/923261137286" target="_blank" rel="noopener">WhatsApp رابطہ</a>
 <a class="cart-float" href="#cartPanel">🛒 کارٹ <span id="cartCount">0</span></a>
 <div id="cartToast" role="status" aria-live="polite"></div>
