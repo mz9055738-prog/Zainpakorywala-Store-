@@ -116,6 +116,12 @@ footer{max-width:none;background:#eaf2ec;border-top:1px solid #dce9df;padding:25
 .mobile-nav{box-shadow:0 -8px 26px #123d2b18}
 @media(max-width:600px){.top-ribbon{font-size:11px}.hero{padding:21px 17px}.trust-strip{grid-template-columns:repeat(3,minmax(0,1fr))}.trust-item{padding:10px 3px}#products{gap:10px}.gallery-main{height:142px}.panel{padding:15px}}
 
+
+/* Smooth back-to-top control */
+#backToTop{position:fixed;right:18px;bottom:88px;z-index:120;width:50px;height:50px;border:0;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#0b7654,#064532);color:#fff;font-size:25px;font-weight:800;box-shadow:0 8px 22px rgba(4,61,48,.28);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s ease,transform .25s ease,visibility .25s;touch-action:manipulation}
+#backToTop.show{opacity:1;visibility:visible;transform:translateY(0)}
+#backToTop:focus-visible{outline:3px solid #f2c653;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}#backToTop{transition:none}}
 </style>
 </head>
 <body>
@@ -295,4 +301,7 @@ init();
 renderCart();
 </script>
 <nav class="mobile-nav" aria-label="فوری نیویگیشن"><a href="#products"><span>⌕</span>سامان</a><a href="#cartPanel"><span>🛒</span>کارٹ</a><a href="#trackingResult"><span>📦</span>ٹریکنگ</a><a href="https://wa.me/923261137286" target="_blank" rel="noopener"><span>☏</span>رابطہ</a></nav>
+
+<button id="backToTop" type="button" aria-label="صفحے کے بالکل اوپر جائیں" title="اوپر جائیں">↑</button>
+<script>(function(){const btn=document.getElementById('backToTop');if(!btn)return;const refresh=()=>btn.classList.toggle('show',window.scrollY>320);window.addEventListener('scroll',refresh,{passive:true});refresh();btn.addEventListener('click',()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));})();</script>
 </body></html>
