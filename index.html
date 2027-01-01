@@ -220,7 +220,14 @@ footer{max-width:none;background:#eaf2ec;border-top:1px solid #dce9df;padding:25
 </div>
 <div id="adminArea" class="hidden">
  <div id="adminOverview" class="admin-overview"></div>
- <div class="row"><b id="adminIdentity"></b><button class="secondary" onclick="logout()">لاگ آؤٹ</button><button onclick="loadOrders()">آرڈرز تازہ کریں</button></div>
+  <section id="visitorStats" class="adminbox">
+  <div class="row" style="justify-content:space-between"><h3 style="margin:0">📊 اسٹور وزٹرز / وزٹ رپورٹ</h3><button class="secondary" type="button" onclick="loadVisitorStats()">ابھی ریفریش کریں</button></div>
+  <p class="muted">اعداد و شمار ہر 30 سیکنڈ بعد اپڈیٹ ہوں گے۔ آن لائن سے مراد گزشتہ 5 منٹ میں آنے والے سیشنز ہیں۔</p>
+  <div id="visitorStatsCards" class="visitor-grid"><div class="muted">وزٹر رپورٹ لوڈ ہو رہی ہے…</div></div>
+  <div class="row" style="justify-content:space-between"><b>حالیہ 100 وزٹس</b><span class="visitor-live">لائیو مانیٹرنگ</span></div>
+  <div id="visitorRecent" class="visitor-table-wrap"><p class="muted">تفصیلات لوڈ ہو رہی ہیں…</p></div>
+ </section>
+<div class="row"><b id="adminIdentity"></b><button class="secondary" onclick="logout()">لاگ آؤٹ</button><button onclick="loadOrders()">آرڈرز تازہ کریں</button></div>
  <div class="adminbox">
  <h3>نیا / تبدیل پروڈکٹ</h3>
  <input id="pId" type="hidden">
@@ -460,7 +467,9 @@ async function showAdmin(user){
  const {data,error}=await db.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();
  if(error||!data){await db.auth.signOut();alert("یہ اکاؤنٹ ایڈمن کے طور پر منظور نہیں۔");return}
  $('loginArea').classList.add('hidden');$('adminArea').classList.remove('hidden');$('adminIdentity').textContent=user.email;
- await loadAdminProducts();await loadOrders();
+ await loadAdminProducts();await loadOrders();await loadVisitorStats();
+ if(window.visitorStatsTimer)clearInterval(window.visitorStatsTimer);
+ window.visitorStatsTimer=setInterval(()=>{if(isAdminRoute()&&!$("adminArea").classList.contains("hidden"))loadVisitorStats()},30000);
 }
 async function logout(){await db.auth.signOut();hideAdmin()}
 function clearProduct(){['pId','pName','pCategory','pPrice','pCost','pSizes','pImage','pImages','pDesc'].forEach(id=>$(id).value='');$('pActive').checked=true}
