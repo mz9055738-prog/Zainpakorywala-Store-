@@ -54,6 +54,27 @@ h3{color:#164d39;margin:9px 0}
 #trackingResult .card{background:#f4fbf6}
 @media(max-width:600px){header{padding:27px 12px 24px}main{padding:0 10px;margin-top:14px}.bar{position:static;padding:10px}.bar .row{display:grid;grid-template-columns:1fr}.bar input,.bar select{width:calc(100% - 8px)}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#products .card{padding:9px;border-radius:14px}.gallery-main{height:125px}.gallery-thumbs .thumb{flex-basis:39px;width:39px;height:39px}.no-photo{height:125px}#products .card h3{font-size:15px}#products .card p{font-size:12px;min-height:35px}.price{font-size:16px}.cart-float,.wa-float{bottom:12px;padding:10px 12px;font-size:13px}.panel{padding:13px;border-radius:15px}h2{font-size:20px}}
 @media(max-width:360px){.grid{grid-template-columns:1fr}.card img{height:170px}}
+
+/* Modern storefront polish */
+.hero{position:relative;overflow:hidden;margin:18px 0 20px;padding:25px 24px;border-radius:22px;color:#fff;background:radial-gradient(circle at 8% 10%,#ffffff20,transparent 28%),linear-gradient(120deg,#073b2e,#0b7654 65%,#159568);box-shadow:0 14px 32px #063d2c20}
+.hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff24;border-radius:50%;left:-55px;bottom:-125px;box-shadow:0 0 0 20px #ffffff08,0 0 0 42px #ffffff06}
+.hero h2{position:relative;z-index:1;color:#fff;border:0;margin:0 0 5px;padding:0;font-size:clamp(23px,4vw,34px)}
+.hero p{position:relative;z-index:1;margin:0;color:#e5f6ec}
+.hero-actions{position:relative;z-index:1;margin-top:15px;display:flex;gap:8px;flex-wrap:wrap}
+.hero-actions a{display:inline-block;text-decoration:none;border-radius:11px;padding:9px 15px;background:var(--gold);color:#173b2c;font-weight:800}
+.hero-actions a.outline{background:#ffffff16;border:1px solid #ffffff55;color:#fff}
+.trust-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 20px}
+.trust-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;box-shadow:0 5px 18px #173d2c08}
+.trust-item b{display:block;color:var(--deep);font-size:14px}.trust-item span{font-size:12px;color:var(--muted)}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 12px}
+.section-heading h2{margin:0;flex:1}
+#products .card{display:flex;flex-direction:column}
+#products .card .price{margin-top:auto}
+#products .card button{min-height:43px}
+footer{max-width:1160px;margin:0 auto 80px;padding:20px 16px;text-align:center;color:#63766b;font-size:13px}
+footer strong{color:var(--deep)}
+@media(max-width:600px){.hero{padding:20px 16px;border-radius:17px;margin:12px 0 14px}.trust-strip{gap:6px}.trust-item{padding:9px 4px}.trust-item b{font-size:12px}.trust-item span{font-size:10px}.hero p{font-size:13px}}
+
 </style>
 </head>
 <body>
@@ -62,11 +83,13 @@ h3{color:#164d39;margin:9px 0}
 <div id="cartToast" role="status" aria-live="polite"></div>
 <header><div class="brand-mark" aria-hidden="true">🛍️</div><h1>زین ڈیلیوری اسٹور</h1><div class="tagline">گھر بیٹھے آرڈر کریں</div><div class="header-line" aria-hidden="true"></div></header>
 <main>
+<section class="hero"><h2>خوش آمدید، زین ڈیلیوری اسٹور میں!</h2><p>معیاری مصنوعات، آسان آرڈر اور گھر تک ڈیلیوری — خریداری اب مزید آسان۔</p><div class="hero-actions"><a href="#products">ابھی خریداری کریں</a><a class="outline" href="https://wa.me/923261137286" target="_blank" rel="noopener">WhatsApp پر رابطہ</a></div></section>
+<section class="trust-strip" aria-label="خریداری کی سہولیات"><div class="trust-item"><b>🚚 آسان آرڈر</b><span>گھر بیٹھے خریداری</span></div><div class="trust-item"><b>💵 کیش آن ڈلیوری</b><span>وصولی پر ادائیگی</span></div><div class="trust-item"><b>🎁 5٪ رعایت</b><span>ایڈوانس ادائیگی پر</span></div></section>
 <div id="notice">اسٹور لوڈ ہو رہا ہے…</div>
 <section class="bar">
  <div class="row"><input id="search" placeholder="پروڈکٹ تلاش کریں…" oninput="renderProducts()"><select id="category" onchange="renderProducts()"><option value="">تمام کیٹیگریز</option></select></div>
 </section>
-<h2>دستیاب سامان</h2><section id="products" class="grid"></section>
+<div class="section-heading"><h2>🛍️ دستیاب سامان</h2></div><section id="products" class="grid"></section>
 <section class="panel" id="cartPanel">
 <h2>آپ کا کارٹ</h2><div id="cart">ابھی کارٹ خالی ہے۔</div>
 <h3>آرڈر کی تفصیل</h3>
@@ -98,6 +121,7 @@ h3{color:#164d39;margin:9px 0}
 </div>
 </section>
 </main>
+<footer><strong>زین ڈیلیوری اسٹور</strong><br>آپ کی آسان اور قابلِ اعتماد آن لائن خریداری<br>آرڈر یا رہنمائی کے لیے WhatsApp پر رابطہ کریں۔</footer>
 <script>
 const SUPABASE_URL = "https://tbdrukwievlslrhmvhwm.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_iALop6GrXBPDYu_PP7lY6g_S_n_sWq7";
