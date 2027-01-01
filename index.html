@@ -167,6 +167,20 @@ footer{max-width:none;background:#eaf2ec;border-top:1px solid #dce9df;padding:25
 .admin-stat span{font-size:12px;color:#65766b}
 @media(max-width:600px){.admin-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-box{padding:13px}.category-tiles{margin-inline:-3px}}
 
+
+/* Marketplace-style category rail */
+.market-cats{max-width:1240px;margin:14px auto 18px;padding:12px 14px;background:#fff;border:1px solid #e2ece5;border-radius:20px;box-shadow:0 8px 24px #173d2c0b}
+.market-cats-head{display:flex;align-items:center;justify-content:space-between;margin:0 2px 10px}
+.market-cats-head strong{font-size:16px;color:#063d30}
+.market-cats-head span{font-size:11px;color:#718078}
+.market-cats-rail{display:flex;gap:10px;overflow-x:auto;padding:3px 2px 8px;scrollbar-width:thin}
+.market-cat{flex:0 0 88px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:7px 4px!important;margin:0!important;background:#f8fbf9!important;color:#174b38!important;border:1px solid #e5eee8!important;border-radius:15px!important;box-shadow:none!important;white-space:normal!important}
+.market-cat .cat-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#fff7dc,#f3d47b);font-size:25px;box-shadow:inset 0 1px 0 #fff,0 3px 8px #72551b18}
+.market-cat .cat-label{font-size:11px;font-weight:800;line-height:1.35;text-align:center}
+.market-cat.active{background:#eaf6ef!important;border-color:#0b805a!important;outline:2px solid #0b805a20}
+.market-cat.active .cat-icon{background:linear-gradient(145deg,#0b805a,#064532);color:#fff}
+@media(max-width:600px){.market-cats{margin:10px 9px 13px;padding:10px;border-radius:16px}.market-cats-rail{gap:7px}.market-cat{flex-basis:76px;padding:6px 3px!important}.market-cat .cat-icon{width:43px;height:43px;font-size:22px}.market-cat .cat-label{font-size:10px}}
+
 </style>
 </head>
 <body>
@@ -175,6 +189,7 @@ footer{max-width:none;background:#eaf2ec;border-top:1px solid #dce9df;padding:25
 <a class="cart-float" href="#cartPanel">🛒 کارٹ <span id="cartCount">0</span></a>
 <div id="cartToast" role="status" aria-live="polite"></div>
 <header><div class="brand-mark" aria-hidden="true">🛍️</div><h1>زین ڈیلیوری اسٹور</h1><div class="tagline">گھر بیٹھے آرڈر کریں</div><div class="header-line" aria-hidden="true"></div></header>
+<section class="market-cats" aria-label="اسٹور کیٹیگریز"><div class="market-cats-head"><strong>اپنی پسند کی کیٹیگری منتخب کریں</strong><span>تمام کیٹیگریز ایک جگہ</span></div><div id="categoryTiles" class="market-cats-rail"></div></section>
 <main>
 <section class="hero"><h2>خوش آمدید، زین ڈیلیوری اسٹور میں!</h2><p>معیاری مصنوعات، آسان آرڈر اور گھر تک ڈیلیوری — خریداری اب مزید آسان۔</p><div class="hero-actions"><a href="#products">ابھی خریداری کریں</a><a class="outline" href="https://wa.me/923261137286" target="_blank" rel="noopener">WhatsApp پر رابطہ</a></div></section>
 <section class="trust-strip" aria-label="خریداری کی سہولیات"><div class="trust-item"><b>🚚 آسان آرڈر</b><span>گھر بیٹھے خریداری</span></div><div class="trust-item"><b>💵 کیش آن ڈلیوری</b><span>وصولی پر ادائیگی</span></div><div class="trust-item"><b>🎁 5٪ رعایت</b><span>ایڈوانس ادائیگی پر</span></div></section>
@@ -183,7 +198,6 @@ footer{max-width:none;background:#eaf2ec;border-top:1px solid #dce9df;padding:25
  <div class="row"><input id="search" placeholder="پروڈکٹ تلاش کریں…" oninput="renderProducts()"><select id="category" onchange="renderProducts()"><option value="">تمام کیٹیگریز</option></select></div>
  <div class="catalog-tools"><span id="resultCount" class="muted" aria-live="polite">پروڈکٹس لوڈ ہو رہی ہیں…</span><select id="sortProducts" aria-label="پروڈکٹس کی ترتیب" onchange="renderProducts()"><option value="default">ترتیب: ڈیفالٹ</option><option value="price-low">قیمت: کم سے زیادہ</option><option value="price-high">قیمت: زیادہ سے کم</option><option value="name">نام کے لحاظ سے</option></select></div>
 </section>
-<div class="section-heading"><h2>📂 کیٹیگریز</h2></div><div id="categoryTiles" class="category-tiles" aria-label="پروڈکٹ کیٹیگریز"></div>
 <div class="section-heading"><h2>🛍️ دستیاب سامان</h2><button type="button" class="secondary" onclick="showWishlist()">❤️ پسندیدہ</button></div><section id="products" class="grid"></section>
 
 <div id="productDetailOverlay" class="detail-overlay" role="dialog" aria-modal="true" aria-label="پروڈکٹ کی تفصیل" onclick="if(event.target===this)closeProductDetail()"><div class="detail-box"><button class="detail-close" onclick="closeProductDetail()">بند کریں ✕</button><div id="productDetailContent"></div></div></div>
@@ -334,8 +348,11 @@ function closeOrderSuccess(){$("orderSuccess")?.classList.remove("open");}
 function trackFromSuccess(){closeOrderSuccess();$("trackingToken").value=lastOrderToken;trackOrder();$("trackingToken").scrollIntoView({behavior:"smooth",block:"center"});}
 function renderCategoryTiles(){
  const el=$("categoryTiles"),select=$("category");if(!el||!select)return;
+ const icons=[["موبائل","📱"],["فون","📱"],["چارجر","🔌"],["الیکٹر","🔌"],["فیشن","👕"],["کپڑے","👗"],["ہوڈی","🧥"],["جوتے","👟"],["بیگ","👜"],["گھڑی","⌚"],["کچن","🍳"],["گھر","🏠"],["ہوم","🏠"],["بیوٹی","💄"],["خوبصورتی","💄"],["بچوں","🧸"],["کھلونے","🧸"],["کمپیوٹر","💻"],["آڈیو","🎧"],["لائٹ","💡"],["موٹر","🏍️"],["گاڑی","🚗"],["اسپورٹس","⚽"],["دیگر","🛍️"]];
+ const iconFor=name=>{const n=String(name).toLowerCase();const hit=icons.find(([k])=>n.includes(k.toLowerCase()));return hit?hit[1]:"🛍️"};
  const cats=[...select.options].filter(o=>o.value);
- el.innerHTML='<button type="button" class="'+(!select.value?'active':'')+'" onclick="chooseStoreCategory(\'\')">تمام سامان</button>'+cats.map(o=>'<button type="button" class="'+(select.value===o.value?'active':'')+'" onclick="chooseStoreCategory('+JSON.stringify(o.value).replace(/"/g,'&quot;')+')">'+esc(o.textContent)+'</button>').join("");
+ const tile=(value,label,icon,active)=>'<button type="button" class="market-cat '+(active?'active':'')+'" onclick="chooseStoreCategory('+JSON.stringify(value).replace(/"/g,'&quot;')+')"><span class="cat-icon">'+icon+'</span><span class="cat-label">'+esc(label)+'</span></button>';
+ el.innerHTML=tile("","تمام سامان","🛒",!select.value)+cats.map(o=>tile(o.value,o.textContent,iconFor(o.textContent),select.value===o.value)).join("");
 }
 function renderAdminOverview(){
  const el=$("adminOverview");if(!el)return;
