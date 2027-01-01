@@ -197,9 +197,27 @@ footer{max-width:none;background:#eaf2ec;border-top:1px solid #dce9df;padding:25
 .market-cat.active .cat-icon{background:linear-gradient(145deg,#0b805a,#064532);color:#fff}
 @media(max-width:600px){.market-cats{margin:10px 9px 13px;padding:10px;border-radius:16px}.market-cats-rail{gap:7px}.market-cat{flex-basis:76px;padding:6px 3px!important}.market-cat .cat-icon{width:43px;height:43px;font-size:22px}.market-cat .cat-label{font-size:10px}}
 
+
+/* Golden Horse New Year offer bar + reusable promotion slot */
+.golden-offer{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:9px 42px;background:radial-gradient(circle at 12% 50%,#fff1b733,transparent 24%),linear-gradient(105deg,#2b1a04,#8a5a0b 42%,#d8ad45 70%,#7b4b08);color:#fff9e7;text-align:center;border-bottom:2px solid #f8df91;overflow:hidden}
+.golden-offer:before{content:"";position:absolute;inset:4px;border:1px solid #f9e4a455;border-radius:7px;pointer-events:none}
+.golden-offer .horse{font-size:29px;line-height:1;filter:drop-shadow(0 2px 3px #28160066)}
+.golden-offer-copy{min-width:0;display:flex;flex-direction:column;align-items:center;line-height:1.45}
+.golden-offer-copy strong{font-size:15px;color:#ffe69a;letter-spacing:.2px}
+.golden-offer-copy span{font-size:12px;color:#fff9e9}
+.golden-offer a{position:relative;z-index:1;white-space:nowrap;text-decoration:none;background:linear-gradient(135deg,#fff4c9,#edca68);color:#452d06;font-size:12px;font-weight:900;padding:7px 13px;border-radius:20px;box-shadow:0 3px 10px #2b1a0444}
+.golden-offer .offer-edit-hint{position:absolute;left:10px;bottom:2px;font-size:8px;color:#fff4c966}
+@media(max-width:600px){.golden-offer{min-height:62px;gap:7px;padding:8px 9px}.golden-offer .horse{font-size:25px}.golden-offer-copy strong{font-size:12px}.golden-offer-copy span{font-size:10px}.golden-offer a{font-size:10px;padding:6px 9px}}
+
 </style>
 </head>
 <body>
+<section class="golden-offer" id="goldenOffer" aria-label="نئے سال کی خصوصی آفر" data-offers='[{"title":"گولڈن ہارس نیو ایئر آفر 2027","detail":"نئے سال کی خوشی میں منتخب مصنوعات پر خصوصی آفرز","button":"آفرز دیکھیں"},{"title":"زین ڈیلی اسٹور — نئی آفرز","detail":"اپنی پسند کی مصنوعات دیکھیں، نئی ڈیلز یہاں شامل ہوں گی","button":"ابھی خریدیں"}]'>
+ <span class="horse" aria-hidden="true">🐎</span>
+ <div class="golden-offer-copy"><strong id="goldenOfferTitle">گولڈن ہارس نیو ایئر آفر 2027</strong><span id="goldenOfferDetail">نئے سال کی خوشی میں منتخب مصنوعات پر خصوصی آفرز</span></div>
+ <a href="#products" id="goldenOfferButton">آفرز دیکھیں</a>
+</section>
+
 <div class="top-ribbon">✨ <b>زین ڈیلیوری اسٹور</b> — آسان خریداری، محفوظ آرڈر، گھر تک ڈیلیوری</div>
 <a class="wa-float" href="https://wa.me/923261137286" target="_blank" rel="noopener">WhatsApp رابطہ</a>
 <a class="cart-float" href="#cartPanel">🛒 کارٹ <span id="cartCount">0</span></a>
@@ -522,4 +540,17 @@ renderCart();
 
 <button id="backToTop" type="button" aria-label="صفحے کے بالکل اوپر جائیں" title="اوپر جائیں">↑</button>
 <script>(function(){const btn=document.getElementById('backToTop');if(!btn)return;const refresh=()=>btn.classList.toggle('show',window.scrollY>320);window.addEventListener('scroll',refresh,{passive:true});refresh();btn.addEventListener('click',()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));})();</script>
+
+<script>
+/* Rotate the top offer messages. Update the data-offers list above to publish future promotions. */
+(function(){
+ const box=document.getElementById("goldenOffer");if(!box)return;
+ let offers=[];try{offers=JSON.parse(box.dataset.offers||"[]")}catch(e){}
+ if(!offers.length)return;let index=0;
+ const title=document.getElementById("goldenOfferTitle"),detail=document.getElementById("goldenOfferDetail"),button=document.getElementById("goldenOfferButton");
+ function show(){const o=offers[index];title.textContent=o.title||"";detail.textContent=o.detail||"";button.textContent=o.button||"دیکھیں";button.href=o.href||"#products";index=(index+1)%offers.length}
+ show();if(offers.length>1)setInterval(show,6500);
+})();
+</script>
+
 </body></html>
