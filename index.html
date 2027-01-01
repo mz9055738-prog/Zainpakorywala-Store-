@@ -9,10 +9,15 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:Arial,"Noto Nastaliq Urdu",sans-serif;background:linear-gradient(180deg,#edf5f0 0,#f7f9f7 360px,#f4f7f5 100%);color:var(--ink);line-height:1.65}
-header{position:relative;overflow:hidden;text-align:center;color:#fff;padding:34px 16px 30px;background:radial-gradient(circle at 15% 0%,#218568 0,transparent 34%),linear-gradient(135deg,var(--deep),var(--green) 58%,#0c7654);border-bottom:4px solid var(--gold);box-shadow:0 8px 25px #063d2c25}
-header:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #ffffff18;border-radius:50%;left:-65px;top:-105px;box-shadow:0 0 0 24px #ffffff08,0 0 0 48px #ffffff05}
-header h1{position:relative;z-index:1;margin:0 0 5px;font-size:clamp(27px,5vw,40px);font-weight:800;text-shadow:0 2px 8px #0003}
-header div{position:relative;z-index:1;color:#e7f7ee;font-size:15px}
+header{position:relative;isolation:isolate;overflow:hidden;text-align:center;color:#fff;padding:35px 16px 31px;background:radial-gradient(ellipse at 50% -25%,#45b58a 0,transparent 55%),radial-gradient(circle at 8% 80%,#0e8a61 0,transparent 30%),linear-gradient(128deg,#022f25 0%,#075b43 48%,#087653 100%);border-bottom:4px solid var(--gold);box-shadow:0 12px 30px #063d2c30}
+header:before,header:after{content:"";position:absolute;z-index:-1;border:1px solid #ffffff20;border-radius:50%;pointer-events:none}
+header:before{width:260px;height:260px;right:-100px;top:-150px;box-shadow:0 0 0 22px #ffffff08,0 0 0 46px #ffffff05}
+header:after{width:190px;height:190px;left:-70px;bottom:-135px;box-shadow:0 0 0 18px #ffffff08,0 0 0 38px #ffffff05}
+.brand-mark{width:58px;height:58px;margin:0 auto 11px;display:grid;place-items:center;border:1px solid #f8df91aa;border-radius:19px;background:linear-gradient(145deg,#fff3c7,#e7b83f);color:#07543d;font-size:29px;box-shadow:0 7px 20px #001c143d,inset 0 1px 0 #fff}
+header h1{position:relative;z-index:1;margin:0 0 7px;font-size:clamp(28px,5.5vw,43px);font-weight:900;letter-spacing:.1px;text-shadow:0 3px 12px #001b13a6}
+header .tagline{position:relative;z-index:1;display:inline-block;padding:5px 17px 6px;border:1px solid #ffffff35;border-radius:30px;background:#ffffff12;color:#f2fff8;font-size:15px;box-shadow:inset 0 1px 0 #ffffff18;backdrop-filter:blur(5px)}
+header .header-line{width:68px;height:3px;margin:15px auto 0;border-radius:5px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+@media(max-width:600px){header{padding:27px 12px 24px}.brand-mark{width:52px;height:52px;font-size:26px;margin-bottom:8px}header h1{font-size:clamp(27px,8vw,36px)}header .tagline{font-size:14px}}
 main{max-width:1160px;margin:22px auto 80px;padding:0 16px}
 .bar,.panel,.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:17px;box-shadow:0 7px 24px #173d2c0b}
 .bar{position:sticky;top:8px;z-index:20;backdrop-filter:blur(12px);background:#ffffffed;border-color:#dcebe2}
@@ -55,7 +60,7 @@ h3{color:#164d39;margin:9px 0}
 <a class="wa-float" href="https://wa.me/923261137286" target="_blank" rel="noopener">WhatsApp رابطہ</a>
 <a class="cart-float" href="#cartPanel">🛒 کارٹ <span id="cartCount">0</span></a>
 <div id="cartToast" role="status" aria-live="polite"></div>
-<header><h1>زین ڈیلیوری اسٹور</h1><div>گھر بیٹھے آرڈر کریں</div></header>
+<header><div class="brand-mark" aria-hidden="true">🛍️</div><h1>زین ڈیلیوری اسٹور</h1><div class="tagline">گھر بیٹھے آرڈر کریں</div><div class="header-line" aria-hidden="true"></div></header>
 <main>
 <div id="notice">اسٹور لوڈ ہو رہا ہے…</div>
 <section class="bar">
