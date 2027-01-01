@@ -209,10 +209,23 @@ footer{max-width:none;background:#eaf2ec;border-top:1px solid #dce9df;padding:25
 .golden-offer .offer-edit-hint{position:absolute;left:10px;bottom:2px;font-size:8px;color:#fff4c966}
 @media(max-width:600px){.golden-offer{min-height:62px;gap:7px;padding:8px 9px}.golden-offer .horse{font-size:25px}.golden-offer-copy strong{font-size:12px}.golden-offer-copy span{font-size:10px}.golden-offer a{font-size:10px;padding:6px 9px}}
 
+
+/* Genuine advance-payment offer panel */
+.advance-offer{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 19px;padding:18px 21px;border:1px solid #ead28a;border-radius:18px;background:linear-gradient(110deg,#fff9e8,#fff 58%,#f2f9f3);box-shadow:0 8px 22px #73551b0c;overflow:hidden}
+.advance-offer:before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(#e9bd4d,#f7df9a)}
+.advance-offer-copy{position:relative;z-index:1}
+.advance-offer .eyebrow{display:inline-block;margin-bottom:4px;padding:3px 9px;border-radius:20px;background:#f7e9b8;color:#715315;font-size:11px;font-weight:900}
+.advance-offer h2{margin:0 0 4px;padding:0;border:0;color:#174b38;font-size:clamp(18px,3vw,23px)}
+.advance-offer p{margin:0;color:#647267;font-size:13px}
+.advance-offer .saving{flex:0 0 auto;text-align:center;min-width:104px;padding:9px 14px;border-radius:15px;background:linear-gradient(145deg,#0b7654,#064532);color:#fff;box-shadow:0 6px 16px #06453222}
+.advance-offer .saving strong{display:block;color:#f7d978;font-size:29px;line-height:1.2}
+.advance-offer .saving span{font-size:11px;font-weight:700}
+.advance-offer .offer-cta{flex:0 0 auto;text-decoration:none;border-radius:11px;padding:10px 14px;background:linear-gradient(135deg,#e9bd4d,#f5d77e);color:#173b2c;font-weight:900;font-size:13px;white-space:nowrap}
+@media(max-width:600px){.advance-offer{gap:9px;padding:13px 11px;flex-wrap:wrap}.advance-offer-copy{flex:1 1 60%}.advance-offer p{font-size:11px}.advance-offer .saving{min-width:76px;padding:7px 8px}.advance-offer .saving strong{font-size:24px}.advance-offer .saving span{font-size:9px}.advance-offer .offer-cta{margin-inline-start:auto;padding:8px 11px;font-size:11px}}
 </style>
 </head>
 <body>
-<section class="golden-offer" id="goldenOffer" aria-label="نئے سال کی خصوصی آفر" data-offers='[{"title":"گولڈن ہارس نیو ایئر آفر 2027","detail":"نئے سال کی خوشی میں منتخب مصنوعات پر خصوصی آفرز","button":"آفرز دیکھیں"},{"title":"زین ڈیلی اسٹور — نئی آفرز","detail":"اپنی پسند کی مصنوعات دیکھیں، نئی ڈیلز یہاں شامل ہوں گی","button":"ابھی خریدیں"}]'>
+<section class="golden-offer" id="goldenOffer" aria-label="نئے سال کی خصوصی آفر" data-offers='[{"title":"گولڈن ہارس نیو ایئر آفر 2027","detail":"نئے سال کی خوشی میں زین ڈیلی اسٹور کی خصوصی پیشکش","button":"آفرز دیکھیں"},{"title":"ہر آرڈر پر 5٪ بچت","detail":"ایڈوانس ادائیگی منتخب کریں اور 5٪ رعایت حاصل کریں","button":"خریداری کریں"},{"title":"کیش آن ڈیلیوری بھی دستیاب","detail":"اپنی سہولت کے مطابق ادائیگی کا طریقہ منتخب کریں","button":"سامان دیکھیں"}]'>
  <span class="horse" aria-hidden="true">🐎</span>
  <div class="golden-offer-copy"><strong id="goldenOfferTitle">گولڈن ہارس نیو ایئر آفر 2027</strong><span id="goldenOfferDetail">نئے سال کی خوشی میں منتخب مصنوعات پر خصوصی آفرز</span></div>
  <a href="#products" id="goldenOfferButton">آفرز دیکھیں</a>
@@ -226,6 +239,7 @@ footer{max-width:none;background:#eaf2ec;border-top:1px solid #dce9df;padding:25
 <section class="market-cats" aria-label="اسٹور کیٹیگریز"><div class="market-cats-head"><strong>اپنی پسند کی کیٹیگری منتخب کریں</strong><span>تمام کیٹیگریز ایک جگہ</span></div><div id="categoryTiles" class="market-cats-rail"></div></section>
 <main>
 <section class="hero"><h2>خوش آمدید، زین ڈیلیوری اسٹور میں!</h2><p>معیاری مصنوعات، آسان آرڈر اور گھر تک ڈیلیوری — خریداری اب مزید آسان۔</p><div class="hero-actions"><a href="#products">ابھی خریداری کریں</a><a class="outline" href="https://wa.me/923261137286" target="_blank" rel="noopener">WhatsApp پر رابطہ</a></div></section>
+<section class="advance-offer" aria-label="ایڈوانس ادائیگی کی خصوصی رعایت"><div class="advance-offer-copy"><span class="eyebrow">زین ڈیلی اسٹور کی خصوصی پیشکش</span><h2>ہر آرڈر پر اضافی بچت حاصل کریں</h2><p>ایڈوانس ادائیگی منتخب کرنے پر کارٹ کے سامان کی قیمت پر حقیقی 5٪ رعایت۔</p></div><div class="saving"><strong>5٪</strong><span>اضافی بچت</span></div><a class="offer-cta" href="#products">ابھی خریداری کریں</a></section>
 <section class="trust-strip" aria-label="خریداری کی سہولیات"><div class="trust-item"><b>🚚 آسان آرڈر</b><span>گھر بیٹھے خریداری</span></div><div class="trust-item"><b>💵 کیش آن ڈلیوری</b><span>وصولی پر ادائیگی</span></div><div class="trust-item"><b>🎁 5٪ رعایت</b><span>ایڈوانس ادائیگی پر</span></div></section>
 <div id="notice">اسٹور لوڈ ہو رہا ہے…</div>
 <section class="bar">
