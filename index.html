@@ -162,7 +162,7 @@ function clearProduct(){['pId','pName','pCategory','pPrice','pCost','pSizes','pI
 async function saveProduct(){
  let id=$('pId').value, name=$('pName').value.trim(),category=$('pCategory').value.trim(),price=Number($('pPrice').value),cost_price=Number($('pCost').value||0);
  if(!name||!category||!Number.isFinite(price)||price<0)return alert("نام، کیٹیگری اور درست قیمت درج کریں۔");
- let available_sizes=$('pSizes').value.split(',').map(s=>s.trim()).filter(Boolean);let image_urls=$('pImages').value.split(/\\n|,/).map(s=>s.trim()).filter(Boolean);let image_url=$('pImage').value.trim()||image_urls[0]||null;if(image_url&&!image_urls.includes(image_url))image_urls.unshift(image_url);let row={name,category,price,cost_price,available_sizes,image_url,image_urls,description:$('pDesc').value.trim(),is_active:$('pActive').checked};
+ let available_sizes=$('pSizes').value.split(',').map(s=>s.trim()).filter(Boolean);let image_urls=$('pImages').value.split(/\n|,/).map(s=>s.trim()).filter(Boolean);let image_url=$('pImage').value.trim()||image_urls[0]||null;if(image_url&&!image_urls.includes(image_url))image_urls.unshift(image_url);let row={name,category,price,cost_price,available_sizes,image_url,image_urls,description:$('pDesc').value.trim(),is_active:$('pActive').checked};
  let req=id?db.from("products").update(row).eq("id",id):db.from("products").insert(row);
  const {error}=await req;if(error)return alert(error.message);clearProduct();await loadProducts();await loadAdminProducts();alert("پروڈکٹ محفوظ ہوگیا۔");
 }
