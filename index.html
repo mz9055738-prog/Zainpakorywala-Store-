@@ -143,6 +143,30 @@ footer{max-width:none;background:#eaf2ec;border-top:1px solid #dce9df;padding:25
 #products,#cartPanel,#trackingResult{scroll-margin-top:76px}
 @media(max-width:600px){.quick-nav{justify-content:space-around;gap:3px;padding:6px 4px}.quick-nav button,.quick-nav a{padding:7px 8px;font-size:11px;min-height:37px}.category-menu{right:0;min-width:175px}.mobile-nav{display:none!important}.cart-float,.wa-float{display:none}}
 
+
+/* Shopping enhancements */
+.category-tiles{display:flex;gap:8px;overflow-x:auto;padding:5px 2px 12px;scrollbar-width:thin}
+.category-tiles button{flex:0 0 auto;margin:0;background:#fff;color:#075b43;border:1px solid #d9e9df;box-shadow:0 3px 10px #173d2c0b}
+.category-tiles button.active{background:#075b43;color:#fff}
+.product-actions{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:7px}
+.product-actions button{width:100%!important;margin:0!important;padding:9px 5px;font-size:12px}
+.product-actions .wish-btn{background:#fff0f0;color:#a52e48;border:1px solid #f2d7dd;box-shadow:none}
+.product-actions .wish-btn.saved{background:#a52e48;color:#fff}
+.detail-overlay{display:none;position:fixed;inset:0;z-index:300;background:#071b13a8;padding:16px;align-items:center;justify-content:center}
+.detail-overlay.open{display:flex}
+.detail-box{width:min(560px,100%);max-height:88vh;overflow:auto;background:#fff;border-radius:20px;padding:18px;box-shadow:0 20px 60px #0005}
+.detail-box img{width:100%;max-height:290px;object-fit:contain;background:#f4f8f5;border-radius:14px}
+.detail-close{float:left;background:#e9f2ec;color:#174b38}
+.order-success{display:none;position:fixed;inset:0;z-index:310;background:#071b13b8;padding:16px;align-items:center;justify-content:center}
+.order-success.open{display:flex}
+.order-success-box{width:min(460px,100%);background:#fff;border-radius:20px;padding:24px;text-align:center;box-shadow:0 20px 60px #0005}
+.success-mark{width:64px;height:64px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;background:#e3f6e9;color:#087653;font-size:34px}
+.admin-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.admin-stat{background:#f3f8f4;border:1px solid #dfebe2;border-radius:13px;padding:12px;text-align:center}
+.admin-stat b{display:block;color:#075b43;font-size:20px}
+.admin-stat span{font-size:12px;color:#65766b}
+@media(max-width:600px){.admin-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-box{padding:13px}.category-tiles{margin-inline:-3px}}
+
 </style>
 </head>
 <body>
@@ -159,7 +183,12 @@ footer{max-width:none;background:#eaf2ec;border-top:1px solid #dce9df;padding:25
  <div class="row"><input id="search" placeholder="پروڈکٹ تلاش کریں…" oninput="renderProducts()"><select id="category" onchange="renderProducts()"><option value="">تمام کیٹیگریز</option></select></div>
  <div class="catalog-tools"><span id="resultCount" class="muted" aria-live="polite">پروڈکٹس لوڈ ہو رہی ہیں…</span><select id="sortProducts" aria-label="پروڈکٹس کی ترتیب" onchange="renderProducts()"><option value="default">ترتیب: ڈیفالٹ</option><option value="price-low">قیمت: کم سے زیادہ</option><option value="price-high">قیمت: زیادہ سے کم</option><option value="name">نام کے لحاظ سے</option></select></div>
 </section>
-<div class="section-heading"><h2>🛍️ دستیاب سامان</h2></div><section id="products" class="grid"></section>
+<div class="section-heading"><h2>📂 کیٹیگریز</h2></div><div id="categoryTiles" class="category-tiles" aria-label="پروڈکٹ کیٹیگریز"></div>
+<div class="section-heading"><h2>🛍️ دستیاب سامان</h2><button type="button" class="secondary" onclick="showWishlist()">❤️ پسندیدہ</button></div><section id="products" class="grid"></section>
+
+<div id="productDetailOverlay" class="detail-overlay" role="dialog" aria-modal="true" aria-label="پروڈکٹ کی تفصیل" onclick="if(event.target===this)closeProductDetail()"><div class="detail-box"><button class="detail-close" onclick="closeProductDetail()">بند کریں ✕</button><div id="productDetailContent"></div></div></div>
+<div id="orderSuccess" class="order-success" role="dialog" aria-modal="true"><div class="order-success-box"><div class="success-mark">✓</div><h2>آپ کا آرڈر موصول ہوگیا!</h2><p>آپ کا ٹریکنگ کوڈ:</p><h3 id="successTrackingCode" style="font-size:22px;letter-spacing:1px"></h3><p class="muted">اس کوڈ کو محفوظ رکھیں، آپ آرڈر ٹریکنگ سیکشن سے صورتحال دیکھ سکتے ہیں۔</p><button onclick="closeOrderSuccess()">ٹھیک ہے</button><button class="secondary" onclick="trackFromSuccess()">آرڈر ٹریک کریں</button></div></div>
+
 <section class="panel" id="cartPanel">
 <h2>آپ کا کارٹ</h2><div id="cart">ابھی کارٹ خالی ہے۔</div>
 <h3>آرڈر کی تفصیل</h3>
@@ -176,6 +205,7 @@ footer{max-width:none;background:#eaf2ec;border-top:1px solid #dce9df;padding:25
  <button onclick="login()">لاگ اِن</button>
 </div>
 <div id="adminArea" class="hidden">
+ <div id="adminOverview" class="admin-overview"></div>
  <div class="row"><b id="adminIdentity"></b><button class="secondary" onclick="logout()">لاگ آؤٹ</button><button onclick="loadOrders()">آرڈرز تازہ کریں</button></div>
  <div class="adminbox">
  <h3>نیا / تبدیل پروڈکٹ</h3>
@@ -271,6 +301,49 @@ document.addEventListener("keydown",e=>{
  if(e.key==="Escape"){$("categoryMenu")?.classList.remove("open");document.querySelector(".nav-category button")?.setAttribute("aria-expanded","false");}
 });
 
+
+let wishlist=JSON.parse(localStorage.getItem("zds_wishlist")||"[]");
+let lastOrderToken="";
+function saveWishlist(){localStorage.setItem("zds_wishlist",JSON.stringify(wishlist));}
+function toggleWishlist(id){
+ const key=String(id);wishlist=wishlist.includes(key)?wishlist.filter(x=>x!==key):[...wishlist,key];saveWishlist();renderProducts();
+ showCartFeedback(wishlist.includes(key)?"❤️ پسندیدہ میں شامل ہوگیا":"پسندیدہ سے ہٹا دیا گیا");
+}
+function showWishlist(){
+ const ids=new Set(wishlist);const saved=products.filter(p=>ids.has(String(p.id)));
+ $("search").value="";$("category").value="";
+ $("products").innerHTML=saved.map(p=>productCard(p)).join("")||"<p>ابھی کوئی پسندیدہ پروڈکٹ محفوظ نہیں۔</p>";
+ $("products").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function productCard(p){
+ const imgs=productImages(p),gallery=imgs.length?'<div class="gallery"><img id="photo-'+p.id+'" class="gallery-main" src="'+esc(imgs[0])+'" onerror="this.style.display=\'none\'">'+(imgs.length>1?'<div class="gallery-thumbs">'+imgs.map((u,i)=>'<button class="thumb '+(i===0?'active':'')+'" type="button" aria-label="تصویر '+(i+1)+'" onclick="selectProductImage(\''+p.id+'\','+i+',this)"><img src="'+esc(u)+'" onerror="this.parentElement.style.display=\'none\'"></button>').join("")+'</div>':"")+'</div>':'<div class="no-photo">تصویر دستیاب نہیں</div>';
+ return '<article class="card">'+gallery+'<h3>'+esc(p.name)+'</h3><div class="muted">'+esc(p.category||"")+'</div><p>'+esc(p.description||"")+'</p><div class="price">'+money(p.price)+'</div><div class="product-actions"><button onclick="addCart(\''+p.id+'\')">کارٹ میں ڈالیں</button><button class="secondary" onclick="openProductDetail(\''+p.id+'\')">تفصیل دیکھیں</button><button class="wish-btn '+(wishlist.includes(String(p.id))?'saved':'')+'" onclick="toggleWishlist(\''+p.id+'\')">'+(wishlist.includes(String(p.id))?'♥ محفوظ':'♡ پسندیدہ')+'</button></div></article>';
+}
+function openProductDetail(id){
+ const p=products.find(x=>String(x.id)===String(id));if(!p)return;
+ const imgs=productImages(p);
+ $("productDetailContent").innerHTML=(imgs.length?'<img src="'+esc(imgs[0])+'" alt="'+esc(p.name)+'">':'<div class="no-photo">تصویر دستیاب نہیں</div>')+
+ '<h2>'+esc(p.name)+'</h2><p class="muted">کیٹیگری: '+esc(p.category||"")+'</p><div class="price">'+money(p.price)+'</div><p>'+esc(p.description||"تفصیل دستیاب نہیں")+'</p>'+
+ (p.available_sizes?.length?'<p><b>دستیاب سائز:</b> '+p.available_sizes.map(esc).join("، ")+'</p>':"")+
+ (imgs.length>1?'<div class="gallery-thumbs">'+imgs.map(u=>'<img src="'+esc(u)+'" style="width:58px;height:58px;object-fit:cover;border-radius:8px">').join("")+'</div>':"")+
+ '<button onclick="closeProductDetail();addCart(\''+p.id+'\')">کارٹ میں ڈالیں</button>';
+ $("productDetailOverlay").classList.add("open");
+}
+function closeProductDetail(){$("productDetailOverlay")?.classList.remove("open");}
+function closeOrderSuccess(){$("orderSuccess")?.classList.remove("open");}
+function trackFromSuccess(){closeOrderSuccess();$("trackingToken").value=lastOrderToken;trackOrder();$("trackingToken").scrollIntoView({behavior:"smooth",block:"center"});}
+function renderCategoryTiles(){
+ const el=$("categoryTiles"),select=$("category");if(!el||!select)return;
+ const cats=[...select.options].filter(o=>o.value);
+ el.innerHTML='<button type="button" class="'+(!select.value?'active':'')+'" onclick="chooseStoreCategory(\'\')">تمام سامان</button>'+cats.map(o=>'<button type="button" class="'+(select.value===o.value?'active':'')+'" onclick="chooseStoreCategory('+JSON.stringify(o.value).replace(/"/g,'&quot;')+')">'+esc(o.textContent)+'</button>').join("");
+}
+function renderAdminOverview(){
+ const el=$("adminOverview");if(!el)return;
+ const orders=window.orderData||[],prods=window.adminProductData||[];
+ const count=s=>orders.filter(o=>o.status===s).length;
+ el.innerHTML='<div class="admin-stat"><b>'+orders.length+'</b><span>کل آرڈرز</span></div><div class="admin-stat"><b>'+count("new")+'</b><span>نئے آرڈرز</span></div><div class="admin-stat"><b>'+count("delivered")+'</b><span>ڈیلیور شدہ</span></div><div class="admin-stat"><b>'+prods.filter(p=>p.is_active).length+'</b><span>فعال پروڈکٹس</span></div>';
+}
+
 function money(n){return "Rs. "+Number(n||0).toLocaleString("en-PK")}
 function isAdminRoute(){return location.hash==="#admin"}
 function syncAdminVisibility(){
@@ -302,7 +375,7 @@ async function loadProducts(){
  if(error){note("سامان لوڈ نہیں ہو سکا: "+error.message);return}
  products=data||[];const cats=[...new Set(products.map(p=>p.category).filter(Boolean))];
  $('category').innerHTML='<option value="">تمام کیٹیگریز</option>'+cats.map(c=>`<option>${esc(c)}</option>`).join("");
- renderProducts();note("اسٹور تیار ہے۔ سامان منتخب کرکے آرڈر کریں۔");
+ renderProducts();renderCategoryTiles();note("اسٹور تیار ہے۔ سامان منتخب کرکے آرڈر کریں۔");
 }
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function productImages(p){const urls=Array.isArray(p.image_urls)?p.image_urls:[];return [...new Set([p.image_url,...urls].filter(Boolean))]}
@@ -314,7 +387,7 @@ function renderProducts(){
  if(sort==="price-high")arr.sort((a,b)=>Number(b.price)-Number(a.price));
  if(sort==="name")arr.sort((a,b)=>String(a.name).localeCompare(String(b.name),"ur"));
  const count=$("resultCount");if(count)count.textContent="دکھائی جا رہی ہیں: "+arr.length+" / "+products.length+" پروڈکٹس";
- $('products').innerHTML=arr.map(p=>{const imgs=productImages(p);const gallery=imgs.length?`<div class="gallery"><img id="photo-${p.id}" class="gallery-main" src="${esc(imgs[0])}" onerror="this.style.display='none'">${imgs.length>1?`<div class="gallery-thumbs">${imgs.map((u,i)=>`<button class="thumb ${i===0?'active':''}" type="button" aria-label="تصویر ${i+1}" onclick="selectProductImage('${p.id}',${i},this)"><img src="${esc(u)}" onerror="this.parentElement.style.display='none'"></button>`).join('')}</div>`:''}</div>`:'<div class="no-photo">تصویر دستیاب نہیں</div>' ;return `<article class="card">${gallery}<h3>${esc(p.name)}</h3><div class="muted">${esc(p.category||'')}</div><p>${esc(p.description||'')}</p><div class="price">${money(p.price)}</div><button onclick="addCart('${p.id}')">کارٹ میں ڈالیں</button></article>`}).join("")||"<p>فی الحال کوئی پروڈکٹ موجود نہیں۔</p>";
+ $('products').innerHTML=arr.map(productCard).join("")||"<p>فی الحال کوئی پروڈکٹ موجود نہیں۔</p>";renderCategoryTiles();
 }
 function selectProductImage(id,index,button){const p=products.find(x=>String(x.id)===String(id));if(!p)return;const imgs=productImages(p);if(!imgs[index])return;const main=$('photo-'+id);if(main)main.src=imgs[index];button.parentElement.querySelectorAll('.thumb').forEach(b=>b.classList.remove('active'));button.classList.add('active')}
 function showCartFeedback(message){const el=$("cartToast");if(!el)return;el.textContent=message;el.style.display="block";clearTimeout(window.cartToastTimer);window.cartToastTimer=setTimeout(()=>{el.style.display="none"},2600)}
@@ -338,7 +411,7 @@ async function placeOrder(){
  });
  if(error){if(submitButton){submitButton.disabled=false;submitButton.textContent="آرڈر بھیجیں";}return alert("آرڈر نہیں بھیجا جا سکا: "+error.message);}
  cart=[];renderCart();$('custName').value=$('custPhone').value=$('custAddress').value="";
- alert("آپ کا آرڈر موصول ہوگیا۔ محفوظ ٹریکنگ کوڈ: "+data+"\nاس کوڈ کو محفوظ رکھیں اور ٹریکنگ باکس میں درج کریں۔"+($("paymentMethod").value==="Advance Transfer"?"\n\nEasypaisa / JazzCash: 03261137286\nاکاؤنٹ نام: محمد زین عباس\n5٪ ڈسکاؤنٹ شامل ہے۔ ادائیگی کے بعد رسید WhatsApp پر بھیجیں۔":""));
+ lastOrderToken=data;$("successTrackingCode").textContent=data;$("orderSuccess").classList.add("open");
  const msg="السلام علیکم، میں نے زین ڈیلیوری اسٹور پر آرڈر دیا ہے۔ ٹریکنگ کوڈ: "+data+(payment==="Advance Transfer"?"۔ براہ کرم پیشگی ادائیگی کی تفصیل بھیج دیں۔":"۔ ادائیگی Cash on Delivery ہے۔");window.open("https://wa.me/923261137286?text="+encodeURIComponent(msg),"_blank");if(submitButton){submitButton.disabled=false;submitButton.textContent="آرڈر بھیجیں";}
 }
 async function login(){let email=$('adminEmail').value,password=$('adminPassword').value;const {data,error}=await db.auth.signInWithPassword({email,password});if(error)alert("لاگ اِن نہیں ہوا: "+error.message);else await showAdmin(data.user)}
@@ -362,14 +435,14 @@ async function saveProduct(){
 async function loadAdminProducts(){
  const {data,error}=await db.from("products").select("*").order("created_at",{ascending:false});if(error){$('adminProducts').textContent=error.message;return}
  $('adminProducts').innerHTML=(data||[]).map(p=>`<div class="row card"><span>${esc(p.name)} — ${money(p.price)} (${p.is_active?'فعال':'بند'})</span><button class="secondary" onclick="editProduct('${p.id}')">تبدیل</button><button class="danger" onclick="deleteProduct('${p.id}')">ڈیلیٹ</button></div>`).join("")||"کوئی پروڈکٹ نہیں۔";
- window.adminProductData=data||[];
+ window.adminProductData=data||[];renderAdminOverview();
 }
 function editProduct(id){let p=window.adminProductData.find(x=>x.id===id);if(!p)return;$('pId').value=p.id;$('pName').value=p.name;$('pCategory').value=p.category;$('pPrice').value=p.price;$('pCost').value=p.cost_price||0;$('pSizes').value=(p.available_sizes||[]).join(', ');$('pImage').value=p.image_url||'';$('pImages').value=(Array.isArray(p.image_urls)?p.image_urls.filter(u=>u!==p.image_url):[]).join('\n');$('pDesc').value=p.description||'';$('pActive').checked=p.is_active;window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})}
 async function deleteProduct(id){if(!confirm("کیا یہ پروڈکٹ ڈیلیٹ کرنا ہے؟"))return;const {error}=await db.from("products").delete().eq("id",id);if(error)alert(error.message);else{await loadProducts();await loadAdminProducts()}}
 async function loadOrders(){
  const {data,error}=await db.from("orders").select("*").order("created_at",{ascending:false});if(error){$('orders').textContent=error.message;return}
  const labels={new:"نیا",accepted:"منظور",preparing:"تیاری",out_for_delivery:"راستے میں",delivered:"پہنچا دیا",cancelled:"منسوخ"};
- window.orderData=data||[];
+ window.orderData=data||[];renderAdminOverview();
  const gross=(data||[]).reduce((s,o)=>s+Number(o.total||0)+Number(o.delivery_fee||0),0);
  const net=(data||[]).reduce((s,o)=>s+Number(o.profit||0),0);
  $('orders').innerHTML=`<div class="card"><b>کاروباری خلاصہ</b><p>کل آرڈرز: ${(data||[]).length} | کل سیلز: ${money(gross)} | ریکارڈ شدہ منافع: ${money(net)}</p><small>منافع میں درستگی کے لیے تمام اخراجات درج کریں۔</small></div>`+(data||[]).map(o=>`<div class="card"><b>${esc(o.customer_name)} — ${esc(o.phone)}</b><p>${esc(o.address)}</p><p>${(o.items||[]).map(i=>`${esc(i.name)} ${i.size?('(سائز: '+esc(i.size)+')'):''} × ${i.quantity}`).join("، ")}</p><b>ادائیگی: ${esc(o.payment_method||"")} | ڈسکاؤنٹ: ${money(o.discount_amount||0)} | سامان: ${money(o.total)} | COD چارج/ڈیلیوری: ${money(o.delivery_fee||0)} | کل: ${money(Number(o.total||0)+Number(o.delivery_fee||0))}</b><div class="row"><label>Markaz خرچ <input id="sup_${o.id}" type="number" value="${Number(o.supplier_cost||0)}" style="width:105px"></label><label>کورئیر <input id="cour_${o.id}" type="number" value="${Number(o.courier_cost||0)}" style="width:90px"></label><label>پیکنگ <input id="pack_${o.id}" type="number" value="${Number(o.packaging_cost||0)}" style="width:90px"></label><label>اشتہار <input id="ads_${o.id}" type="number" value="${Number(o.marketing_cost||0)}" style="width:90px"></label><label>COD <input id="cod_${o.id}" type="number" value="${Number(o.cod_fee||0)}" style="width:80px"></label><label>ریٹرن ریزرو <input id="ret_${o.id}" type="number" value="${Number(o.return_reserve||0)}" style="width:95px"></label><label>ڈیلیوری وصول <input id="del_${o.id}" type="number" value="${Number(o.delivery_fee||0)}" style="width:100px"></label><label>Markaz ID <input id="markaz_${o.id}" value="${esc(o.supplier_order_id||'')}" style="width:120px"></label><label>Tracking <input id="track_${o.id}" value="${esc(o.tracking_code||'')}" style="width:120px"></label></div><p>خالص منافع: <b>${money(o.profit||0)}</b></p><div class="row"><select id="st_${o.id}">${Object.entries(labels).map(([k,v])=>`<option value="${k}" ${o.status===k?'selected':''}>${v}</option>`).join("")}</select><button onclick="updateOrder('${o.id}')">اسٹیٹس/اخراجات محفوظ کریں</button><button class="secondary" onclick="notifyWhatsApp('${o.id}')">WhatsApp رابطہ</button></div><small>${new Date(o.created_at).toLocaleString()}</small></div>`).join("")||"ابھی کوئی آرڈر نہیں آیا۔";
