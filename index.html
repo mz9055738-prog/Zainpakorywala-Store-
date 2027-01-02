@@ -182,14 +182,14 @@ footer{max-width:none;background:#eaf2ec;border-top:1px solid #dce9df;padding:25
 @media(max-width:600px){.visitor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#visitorStats{padding:11px}}
 
 
-/* Delivery hero and auto-moving circular category carousel */
+/* Compact product-photo category ticker */
 .delivery-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;align-items:center;position:relative;overflow:hidden;margin:18px 0 16px;padding:26px;border-radius:24px;background:linear-gradient(125deg,#032f24,#087653 68%,#0b8a62);color:#fff;box-shadow:0 15px 36px #063d2c24;border:1px solid #e9bd4d88;min-height:310px}
 .delivery-copy{position:relative;z-index:2}.delivery-kicker{display:inline-block;color:#f6d879;font-weight:900;letter-spacing:2px;font-size:13px}.delivery-copy h2{color:#fff;border:0;padding:0;margin:8px 0 10px;font-size:clamp(24px,4vw,38px);line-height:1.65}.delivery-copy p{color:#e8f7ee;margin:0 0 13px;font-size:16px}.delivery-points{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}.delivery-points span{background:#ffffff18;border:1px solid #ffffff35;border-radius:30px;padding:6px 10px;font-size:13px}.delivery-cta{display:inline-block;background:linear-gradient(135deg,#f7dc85,#e9bd4d);color:#163d2e;text-decoration:none;padding:11px 22px;border-radius:12px;font-weight:900;box-shadow:0 6px 18px #001c1440}
 .delivery-art{height:270px;position:relative;overflow:hidden;border-radius:20px;background:linear-gradient(145deg,#dff2df,#9dc99c 55%,#477d59);border:4px solid #e9bd4d;box-shadow:inset 0 0 40px #fff8}
 .art-door{position:absolute;right:6%;top:8%;height:86%;width:47%;background:linear-gradient(90deg,#75472c,#3d241a);border:8px solid #e7d4b2;border-radius:7px;box-shadow:inset 0 0 0 3px #a87950}.door-knob{position:absolute;left:17px;top:50%;width:13px;height:13px;border-radius:50%;background:#f6d879;box-shadow:0 0 0 3px #c99b3e}
 .art-person{position:absolute;left:12%;bottom:9%;width:58%;height:88%}.art-head{position:absolute;top:0;left:26%;width:92px;height:105px;border-radius:48% 48% 42% 42%;background:#f0bd98;z-index:3;border:5px solid #075b43;box-shadow:0 -13px 0 7px #064b38}.art-hijab{position:absolute;inset:-12px -13px 1px;border-radius:50% 50% 42% 42%;border:10px solid #075b43;border-bottom:18px solid #075b43}.art-face{position:absolute;top:28px;left:28px;font-size:35px;color:#713c30}.art-body{position:absolute;left:15%;top:92px;width:72%;height:155px;border-radius:48px 48px 10px 10px;background:linear-gradient(100deg,#0b7654,#064532);border:3px solid #e9bd4d}.art-arm{position:absolute;left:3%;top:145px;width:115px;height:27px;border-radius:20px;background:#087653;transform:rotate(14deg);z-index:4}.art-box{position:absolute;left:15%;bottom:5px;width:155px;height:105px;background:linear-gradient(145deg,#e6bb78,#c58b4c);border:3px solid #fff0c9;border-radius:7px;z-index:5;display:grid;place-content:center;text-align:center;color:#4c321c;font-weight:900;line-height:1.3;box-shadow:0 8px 15px #173d2c55}.art-step{position:absolute;bottom:0;right:0;width:100%;height:22px;background:#e8d4ad}
-.category-showcase{margin:0 0 22px;padding:13px 14px 9px;background:#fff;border:1px solid #e2ece5;border-radius:19px;box-shadow:0 8px 25px #173d2c0b;overflow:hidden}.category-title{display:flex;justify-content:space-between;align-items:center;margin:0 3px 10px;color:#063d30}.category-title b{font-size:18px}.category-title span{font-size:12px;color:#718078}.category-circles{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding:5px 2px 13px;scroll-snap-type:x mandatory}.category-circles::-webkit-scrollbar{display:none}.category-circles button{flex:0 0 104px;width:104px;height:104px;border-radius:50%;border:3px solid #e9bd4d;background:linear-gradient(145deg,#075b43,#032f24);color:#fff;box-shadow:0 5px 14px #063d2c22;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;white-space:normal;scroll-snap-align:start;font-size:12px;padding:8px;margin:0}.category-circles button:before{content:"🛍️";font-size:27px}.category-circles button.active{background:linear-gradient(145deg,#e9bd4d,#f7dc85);color:#173b2c;border-color:#075b43}.category-circles button.active:before{content:"✓";font-size:26px;font-weight:900}
-@media(max-width:650px){.delivery-hero{grid-template-columns:1fr;padding:19px;gap:12px;min-height:0}.delivery-copy h2{font-size:25px}.delivery-copy p{font-size:14px}.delivery-art{height:215px;max-width:390px;width:100%;margin:auto}.category-circles button{flex-basis:88px;width:88px;height:88px;font-size:11px}.category-circles button:before{font-size:23px}}
+.category-showcase{margin:0 0 13px;padding:8px 10px 6px;background:#fff;border:1px solid #e2ece5;border-radius:13px;box-shadow:0 4px 14px #173d2c0a;overflow:hidden}.category-title{display:flex;justify-content:space-between;align-items:center;margin:0 3px 5px;color:#063d30}.category-title b{font-size:15px}.category-title span{font-size:11px;color:#718078}.category-circles{display:flex;gap:9px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:3px 2px 5px;direction:ltr;min-height:78px}.category-circles::-webkit-scrollbar{display:none}.category-circles button{flex:0 0 76px;width:76px;min-height:72px;border-radius:10px;border:1px solid #dce9df;background:#f8fbf8;color:#174b38;box-shadow:none;display:flex;align-items:center;justify-content:flex-start;flex-direction:column;gap:3px;white-space:normal;font-size:10px;line-height:1.25;padding:4px;margin:0;direction:rtl}.category-circles button img{width:46px;height:43px;object-fit:cover;border-radius:7px;background:#edf3ee;display:block}.category-circles button.active{background:#eaf6ef;border:2px solid #087653;color:#063d30}.category-circles button.active img{border:1px solid #e9bd4d}.category-circles button span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:650px){.delivery-hero{grid-template-columns:1fr;padding:19px;gap:12px;min-height:0}.delivery-copy h2{font-size:25px}.delivery-copy p{font-size:14px}.delivery-art{height:215px;max-width:390px;width:100%;margin:auto}.category-circles button{flex-basis:70px;width:70px;min-height:68px;font-size:10px}.category-circles button img{width:42px;height:39px}}
 
 </style>
 </head>
@@ -211,7 +211,6 @@ footer{max-width:none;background:#eaf2ec;border-top:1px solid #dce9df;padding:25
  <div class="row"><input id="search" placeholder="پروڈکٹ تلاش کریں…" oninput="renderProducts()"><select id="category" onchange="renderProducts()"><option value="">تمام کیٹیگریز</option></select></div>
  <div class="catalog-tools"><span id="resultCount" class="muted" aria-live="polite">پروڈکٹس لوڈ ہو رہی ہیں…</span><select id="sortProducts" aria-label="پروڈکٹس کی ترتیب" onchange="renderProducts()"><option value="default">ترتیب: ڈیفالٹ</option><option value="price-low">قیمت: کم سے زیادہ</option><option value="price-high">قیمت: زیادہ سے کم</option><option value="name">نام کے لحاظ سے</option></select></div>
 </section>
-<div class="section-heading"><h2>📂 کیٹیگریز</h2></div><div id="categoryTiles" class="category-tiles" aria-label="پروڈکٹ کیٹیگریز"></div>
 <div class="section-heading"><h2>🛍️ دستیاب سامان</h2><button type="button" class="secondary" onclick="showWishlist()">❤️ پسندیدہ</button></div><section id="products" class="grid"></section>
 
 <div id="productDetailOverlay" class="detail-overlay" role="dialog" aria-modal="true" aria-label="پروڈکٹ کی تفصیل" onclick="if(event.target===this)closeProductDetail()"><div class="detail-box"><button class="detail-close" onclick="closeProductDetail()">بند کریں ✕</button><div id="productDetailContent"></div></div></div>
@@ -383,10 +382,27 @@ function trackFromSuccess(){closeOrderSuccess();$("trackingToken").value=lastOrd
 function renderCategoryTiles(){
  const el=$("categoryTiles"),select=$("category");if(!el||!select)return;
  const cats=[...select.options].filter(o=>o.value);
- const icons=["👞","👗","👟","👜","⌚","🧣","🩴","🎒","🏠","💍","🧥"];
- el.innerHTML='<button type="button" class="'+(!select.value?'active':'')+'" onclick="chooseStoreCategory(\'\')">تمام سامان</button>'+cats.map((o,i)=>'<button type="button" class="'+(select.value===o.value?'active':'')+'" onclick="chooseStoreCategory('+JSON.stringify(o.value).replace(/"/g,'&quot;')+')">'+icons[i%icons.length]+'<br>'+esc(o.textContent)+'</button>').join("");
+ const firstImage=items=>{for(const p of items){const img=productImages(p)[0];if(img)return img;}return "";};
+ const allImage=firstImage(products);
+ const tile=(label,value,img,active)=>'<button type="button" class="'+(active?'active':'')+'" onclick="chooseStoreCategory('+JSON.stringify(value).replace(/"/g,'&quot;')+')"><img loading="lazy" src="'+esc(img||allImage||'')+'" alt="" onerror="this.style.visibility=\'hidden\'"><span>'+esc(label)+'</span></button>';
+ el.innerHTML=tile("تمام سامان","",allImage,!select.value)+cats.map(o=>tile(o.textContent,o.value,firstImage(products.filter(p=>p.category===o.value)),select.value===o.value)).join("");
 }
-(function autoScrollCategoryRail(){let timer;function start(){const rail=$("categoryTiles");if(!rail||rail.dataset.autoScroll==="yes")return;rail.dataset.autoScroll="yes";let dir=1;timer=setInterval(()=>{if(rail.matches(":hover")||rail.matches(":focus-within"))return;const end=rail.scrollWidth-rail.clientWidth;if(end<5)return;if(rail.scrollLeft>=end-2)dir=-1;if(rail.scrollLeft<=1)dir=1;rail.scrollBy({left:dir*1,behavior:"auto"});},28)}document.addEventListener("DOMContentLoaded",start);setTimeout(start,900);})();
+(function autoScrollCategoryRail(){
+ let frame=null,last=0;
+ function tick(now){
+  const rail=$("categoryTiles");
+  if(rail&&!rail.matches(":hover")&&!rail.matches(":focus-within")&&!rail.dataset.userTouch&&now-last>18){
+   const end=rail.scrollWidth-rail.clientWidth;
+   if(end>2){rail.scrollLeft+=0.55;if(rail.scrollLeft>=end-1)rail.scrollLeft=0;}
+   last=now;
+  }
+  frame=requestAnimationFrame(tick);
+ }
+ function start(){if(frame===null)frame=requestAnimationFrame(tick);}
+ document.addEventListener("DOMContentLoaded",start);setTimeout(start,700);
+ document.addEventListener("touchstart",e=>{if(e.target.closest("#categoryTiles"))$("categoryTiles").dataset.userTouch="1";},{passive:true});
+ document.addEventListener("touchend",e=>{if(e.target.closest("#categoryTiles"))setTimeout(()=>{const rail=$("categoryTiles");if(rail)delete rail.dataset.userTouch;},1800);},{passive:true});
+})();
 function renderAdminOverview(){
  const el=$("adminOverview");if(!el)return;
  const orders=window.orderData||[],prods=window.adminProductData||[];
