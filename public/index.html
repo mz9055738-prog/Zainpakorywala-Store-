@@ -188,9 +188,9 @@ footer{max-width:none;background:#eaf2ec;border-top:1px solid #dce9df;padding:25
 <a class="wa-float" href="https://wa.me/923261137286" target="_blank" rel="noopener">WhatsApp رابطہ</a>
 <a class="cart-float" href="#cartPanel">🛒 کارٹ <span id="cartCount">0</span></a>
 <div id="cartToast" role="status" aria-live="polite"></div>
-<header><div class="brand-mark" aria-hidden="true">🛍️</div><h1>زین ڈیلیوری اسٹور</h1><div class="tagline">گھر بیٹھے آرڈر کریں</div><div class="header-line" aria-hidden="true"></div></header>
+<header class="brand-card"><div class="brand-mark" aria-hidden="true">🛍️</div><div class="brand-copy"><h1>زین ڈیلیوری اسٹور</h1><div class="tagline">آپ کی روزمرہ خریداری، اب گھر بیٹھے</div></div><span class="brand-badge">آن لائن اسٹور</span></header>
 <main>
-<section class="hero"><h2>خوش آمدید، زین ڈیلیوری اسٹور میں!</h2><p>معیاری مصنوعات، آسان آرڈر اور گھر تک ڈیلیوری — خریداری اب مزید آسان۔</p><div class="hero-actions"><a href="#products">ابھی خریداری کریں</a><a class="outline" href="https://wa.me/923261137286" target="_blank" rel="noopener">WhatsApp پر رابطہ</a></div></section>
+<section class="hero"><div class="hero-kicker">✨ آسان، محفوظ اور سہل خریداری</div><h2>پسند کی چیزیں، بس ایک کلک کی دوری پر!</h2><p>مختلف کیٹیگریز میں اپنی پسند کی مصنوعات تلاش کریں، آرڈر کریں اور گھر بیٹھے وصول کریں۔</p><div class="hero-actions"><a href="#products">🛍️ ابھی خریداری کریں</a><a class="outline" href="https://wa.me/923261137286" target="_blank" rel="noopener">WhatsApp پر رابطہ</a></div><div class="hero-points"><span>🚚 گھر تک ڈیلیوری</span><span>💵 کیش آن ڈیلیوری</span><span>🔒 آسان آرڈر</span></div></section>
 <section class="trust-strip" aria-label="خریداری کی سہولیات"><div class="trust-item"><b>🚚 آسان آرڈر</b><span>گھر بیٹھے خریداری</span></div><div class="trust-item"><b>💵 کیش آن ڈلیوری</b><span>وصولی پر ادائیگی</span></div><div class="trust-item"><b>🎁 5٪ رعایت</b><span>ایڈوانس ادائیگی پر</span></div></section>
 <div id="notice">اسٹور لوڈ ہو رہا ہے…</div>
 <section class="bar">
@@ -368,17 +368,21 @@ function closeOrderSuccess(){$("orderSuccess")?.classList.remove("open");}
 function trackFromSuccess(){closeOrderSuccess();$("trackingToken").value=lastOrderToken;trackOrder();$("trackingToken").scrollIntoView({behavior:"smooth",block:"center"});}
 function categoryIcon(name){
  const n=String(name||"").toLowerCase();
- if(/mobile|phone|موبائل|فون/.test(n))return "📱";
- if(/electronic|گھریلو|الیکٹرونک|گیجٹ/.test(n))return "🔌";
- if(/cloth|fashion|لباس|کپڑے|فیشن/.test(n))return "👕";
- if(/beauty|skin|cosmetic|خوبصورتی|کاسمیٹک/.test(n))return "💄";
- if(/home|kitchen|گھر|کچن|باورچی/.test(n))return "🏠";
- if(/watch|ساعت|گھڑی/.test(n))return "⌚";
- if(/toy|کھلونے|بچوں/.test(n))return "🧸";
- if(/shoe|جوتے|فٹ/.test(n))return "👟";
- if(/bag|بیگ/.test(n))return "👜";
- if(/sport|کھیل/.test(n))return "⚽";
- return "🛍️";
+ const paths=[
+  [/mobile|phone|موبائل|فون/,"<rect x='6' y='2.5' width='12' height='19' rx='2'/><path d='M10 18.5h4'/>"],
+  [/electronic|الیکٹرونک|گیجٹ/,"<rect x='3' y='4' width='18' height='13' rx='2'/><path d='M8 21h8m-4-4v4'/>"],
+  [/cloth|fashion|لباس|کپڑے|فیشن/,"<path d='m8 4 4-2 4 2 5 4-3 4-2-2v12H8V10l-2 2-3-4z'/>"],
+  [/beauty|skin|cosmetic|خوبصورتی|کاسمیٹک/,"<path d='M9 3h6m-5 0v5l-4 4v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-8l-4-4V3M7 14h10'/>"],
+  [/home|kitchen|گھر|کچن|باورچی/,"<path d='m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z'/>"],
+  [/watch|ساعت|گھڑی/,"<circle cx='12' cy='12' r='7'/><path d='M12 8v4l3 2M9 2h6m-6 20h6'/>"],
+  [/toy|کھلونے|بچوں/,"<circle cx='12' cy='12' r='8'/><path d='M8 10h.01M16 10h.01M9 15q3 3 6 0'/>"],
+  [/shoe|جوتے|فٹ/,"<path d='M3 15c3 0 4-2 5-5l4 3 5 1 4 3v3H3z'/>"],
+  [/bag|بیگ/,"<rect x='4' y='8' width='16' height='13' rx='2'/><path d='M8 8V6a4 4 0 0 1 8 0v2'/>"],
+  [/sport|کھیل/,"<circle cx='12' cy='12' r='9'/><path d='m12 3 3 5-3 4-6 1-3-5m18 5-6-1-3 5 3 6M6 13l3 5'/>"]
+ ];
+ const found=paths.find(([re])=>re.test(n));
+ const path=found?found[1]:"<path d='M3 8h18l-2 13H5zM8 8l1-5h6l1 5M3 8l9 5 9-5'/>";
+ return "<svg viewBox='0 0 24 24' aria-hidden='true' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'>"+path+"</svg>";
 }
 function renderCategoryTiles(){
  const el=$("categoryTiles"),select=$("category");if(!el||!select)return;
@@ -586,3 +590,32 @@ renderCart();
 @keyframes categoryDrift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.category-track{animation:none}}
 @media(max-width:600px){.category-track{gap:10px}.category-chip{flex-basis:70px}.category-icon{width:55px;height:55px;font-size:24px}.category-label{max-width:70px;font-size:10px}}
+
+/* Refined brand and welcome cards */
+header.brand-card{max-width:1240px;margin:18px auto 0;padding:18px 24px;display:flex;align-items:center;justify-content:flex-start;gap:15px;text-align:right;border-radius:22px;background:linear-gradient(115deg,#063b2c,#087653);border:1px solid #d2b65d;box-shadow:0 12px 28px #073c2c20;color:#fff}
+.brand-card .brand-mark{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;border-radius:17px;background:linear-gradient(145deg,#f7df91,#d6aa3d);color:#17442f;font-size:29px;box-shadow:0 5px 15px #001c1430}
+.brand-card .brand-copy{min-width:0;flex:1}
+.brand-card h1{margin:0;color:#fff;font-size:clamp(23px,3.2vw,34px);line-height:1.35}
+.brand-card .tagline{margin-top:3px;color:#d9f2e4;font-size:13px}
+.brand-badge{padding:7px 12px;border:1px solid #e7cd7b;border-radius:999px;color:#ffe6a0;font-size:11px;font-weight:800;white-space:nowrap}
+.hero{margin:14px 0 19px;padding:25px 27px;border:1px solid #d7bd69;border-radius:22px;background:radial-gradient(circle at 90% 5%,#ffffff1a,transparent 30%),linear-gradient(125deg,#07563e,#0c805a 58%,#064b38);box-shadow:0 12px 28px #063d2c20}
+.hero-kicker{display:inline-block;margin-bottom:8px;padding:5px 11px;border:1px solid #ffffff45;border-radius:999px;background:#ffffff12;color:#f8dfa0;font-size:12px;font-weight:800}
+.hero h2{margin:0 0 7px;color:#fff;font-size:clamp(21px,3.1vw,30px);line-height:1.5}
+.hero p{max-width:760px;color:#e2f5e9;font-size:14px;line-height:1.9}
+.hero-points{display:flex;gap:8px 17px;flex-wrap:wrap;margin-top:17px;color:#f5e8bd;font-size:12px;font-weight:700}
+.hero-actions a{border-radius:12px}
+.category-tiles{display:block}
+.category-marquee{width:100%}
+.category-track{align-items:flex-start;padding:5px 0 10px}
+.category-icon{color:#075b43}
+.category-icon svg{width:29px;height:29px;display:block}
+.category-chip.active .category-icon{color:#fff}
+@media(max-width:600px){
+ header.brand-card{margin:10px 10px 0;padding:14px 13px;gap:10px;border-radius:17px}
+ .brand-card .brand-mark{width:47px;height:47px;flex-basis:47px;font-size:24px;border-radius:14px}
+ .brand-card h1{font-size:22px}.brand-card .tagline{font-size:11px}
+ .brand-badge{font-size:9px;padding:5px 7px}
+ .hero{margin:10px 0 14px;padding:18px 15px;border-radius:17px}
+ .hero p{font-size:13px}
+ .hero-points{gap:7px 10px;font-size:10px}
+}
