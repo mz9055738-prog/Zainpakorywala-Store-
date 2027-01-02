@@ -366,10 +366,26 @@ function openProductDetail(id){
 function closeProductDetail(){$("productDetailOverlay")?.classList.remove("open");}
 function closeOrderSuccess(){$("orderSuccess")?.classList.remove("open");}
 function trackFromSuccess(){closeOrderSuccess();$("trackingToken").value=lastOrderToken;trackOrder();$("trackingToken").scrollIntoView({behavior:"smooth",block:"center"});}
+function categoryIcon(name){
+ const n=String(name||"").toLowerCase();
+ if(/mobile|phone|موبائل|فون/.test(n))return "📱";
+ if(/electronic|گھریلو|الیکٹرونک|گیجٹ/.test(n))return "🔌";
+ if(/cloth|fashion|لباس|کپڑے|فیشن/.test(n))return "👕";
+ if(/beauty|skin|cosmetic|خوبصورتی|کاسمیٹک/.test(n))return "💄";
+ if(/home|kitchen|گھر|کچن|باورچی/.test(n))return "🏠";
+ if(/watch|ساعت|گھڑی/.test(n))return "⌚";
+ if(/toy|کھلونے|بچوں/.test(n))return "🧸";
+ if(/shoe|جوتے|فٹ/.test(n))return "👟";
+ if(/bag|بیگ/.test(n))return "👜";
+ if(/sport|کھیل/.test(n))return "⚽";
+ return "🛍️";
+}
 function renderCategoryTiles(){
  const el=$("categoryTiles"),select=$("category");if(!el||!select)return;
  const cats=[...select.options].filter(o=>o.value);
- el.innerHTML='<button type="button" class="'+(!select.value?'active':'')+'" onclick="chooseStoreCategory(\'\')">تمام سامان</button>'+cats.map(o=>'<button type="button" class="'+(select.value===o.value?'active':'')+'" onclick="chooseStoreCategory('+JSON.stringify(o.value).replace(/"/g,'&quot;')+')">'+esc(o.textContent)+'</button>').join("");
+ const all=[{value:"",label:"تمام سامان",icon:"✨"},...cats.map(o=>({value:o.value,label:o.textContent,icon:categoryIcon(o.textContent)}))];
+ const make=()=>all.map(o=>'<button type="button" class="category-chip '+(select.value===o.value?'active':'')+'" onclick="chooseStoreCategory('+JSON.stringify(o.value).replace(/"/g,'&quot;')+')" aria-label="'+esc(o.label)+'"><span class="category-icon">'+o.icon+'</span><span class="category-label">'+esc(o.label)+'</span></button>').join("");
+ el.innerHTML='<div class="category-marquee"><div class="category-track">'+make()+make()+'</div></div>';
 }
 function renderAdminOverview(){
  const el=$("adminOverview");if(!el)return;
@@ -556,3 +572,17 @@ renderCart();
  #products .product-actions button{min-height:32px;padding:5px 2px;font-size:10px;border-radius:7px}
  #products .product-actions .wish-btn{grid-column:1 / -1;min-height:27px}
 }
+
+/* Circular auto-scrolling category rail */
+.category-tiles{overflow:hidden;margin:4px 0 22px;padding:4px 0}
+.category-marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.category-track{display:flex;width:max-content;gap:14px;animation:categoryDrift 34s linear infinite}
+.category-marquee:hover .category-track{animation-play-state:paused}
+.category-chip{display:flex;flex:0 0 82px;flex-direction:column;align-items:center;gap:7px;padding:0 2px;margin:0;background:transparent;color:var(--deep);box-shadow:none;border:0}
+.category-chip:hover{transform:translateY(-3px);box-shadow:none}
+.category-icon{width:62px;height:62px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#fff,#eaf5ee);border:2px solid #d9e9df;box-shadow:0 5px 14px #173d2c12;font-size:27px;transition:.2s}
+.category-chip.active .category-icon{background:linear-gradient(145deg,#0b805b,#064b38);border-color:var(--gold);color:white;box-shadow:0 5px 16px #075b4330}
+.category-label{max-width:82px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:750}
+@keyframes categoryDrift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.category-track{animation:none}}
+@media(max-width:600px){.category-track{gap:10px}.category-chip{flex-basis:70px}.category-icon{width:55px;height:55px;font-size:24px}.category-label{max-width:70px;font-size:10px}}
