@@ -351,7 +351,7 @@ function customerDescription(value){
 }
 function productCard(p){
  const imgs=productImages(p),gallery=imgs.length?'<div class="gallery"><img id="photo-'+p.id+'" class="gallery-main" src="'+esc(imgs[0])+'" onerror="this.style.display=\'none\'">'+(imgs.length>1?'<div class="gallery-thumbs">'+imgs.map((u,i)=>'<button class="thumb '+(i===0?'active':'')+'" type="button" aria-label="تصویر '+(i+1)+'" onclick="selectProductImage(\''+p.id+'\','+i+',this)"><img src="'+esc(u)+'" onerror="this.parentElement.style.display=\'none\'"></button>').join("")+'</div>':"")+'</div>':'<div class="no-photo">تصویر دستیاب نہیں</div>';
- return '<article class="card">'+gallery+'<h3>'+esc(p.name)+'</h3><div class="muted">'+esc(p.category||"")+'</div><p>'+esc(customerDescription(p.description))+'</p><div class="price">'+money(p.price)+'</div><div class="product-actions"><button onclick="addCart(\''+p.id+'\')">کارٹ میں ڈالیں</button><button class="secondary" onclick="openProductDetail(\''+p.id+'\')">تفصیل دیکھیں</button><button class="wish-btn '+(wishlist.includes(String(p.id))?'saved':'')+'" onclick="toggleWishlist(\''+p.id+'\')">'+(wishlist.includes(String(p.id))?'♥ محفوظ':'♡ پسندیدہ')+'</button></div></article>';
+ return '<article class="card">'+gallery+'<h3>'+esc(p.name)+'</h3><div class="muted card-category">'+esc(p.category||"")+'</div><div class="price">'+money(p.price)+'</div><div class="product-actions"><button onclick="addCart(\''+p.id+'\')">کارٹ میں ڈالیں</button><button class="secondary" onclick="openProductDetail(\''+p.id+'\')">تفصیل دیکھیں</button><button class="wish-btn '+(wishlist.includes(String(p.id))?'saved':'')+'" onclick="toggleWishlist(\''+p.id+'\')">'+(wishlist.includes(String(p.id))?'♥ محفوظ':'♡ پسندیدہ')+'</button></div></article>';
 }
 function openProductDetail(id){
  const p=products.find(x=>String(x.id)===String(id));if(!p)return;
@@ -542,3 +542,17 @@ renderCart();
 <button id="backToTop" type="button" aria-label="صفحے کے بالکل اوپر جائیں" title="اوپر جائیں">↑</button>
 <script>(function(){const btn=document.getElementById('backToTop');if(!btn)return;const refresh=()=>btn.classList.toggle('show',window.scrollY>320);window.addEventListener('scroll',refresh,{passive:true});refresh();btn.addEventListener('click',()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));})();</script>
 </body></html>
+/* Compact mobile product cards: more products visible with details on demand */
+@media(max-width:600px){
+ #products{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #products .card{padding:7px;border-radius:11px;margin-bottom:0;min-width:0}
+ #products .gallery-main{height:112px;object-fit:contain;border-radius:8px}
+ #products .no-photo{height:112px}
+ #products .gallery-thumbs{display:none}
+ #products .card h3{font-size:13px;line-height:1.35;margin:6px 1px 2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ #products .card .card-category{display:none}
+ #products .card .price{font-size:15px;margin:4px 1px 6px}
+ #products .product-actions{grid-template-columns:1fr 1fr;gap:4px;margin-top:4px}
+ #products .product-actions button{min-height:32px;padding:5px 2px;font-size:10px;border-radius:7px}
+ #products .product-actions .wish-btn{grid-column:1 / -1;min-height:27px}
+}
